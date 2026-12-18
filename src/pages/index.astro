@@ -1,19 +1,13 @@
 ---
 // The area between the two --- lines is for code that runs while the site is
-// being built. Visitors never see it. It's empty for now.
+// being built. Visitors never see it. Here it brings in the shared layout.
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<!-- TEMPORARY PAGE: only here to check that Astro works.
+<!-- TEMPORARY PAGE: only here to check the shared header and footer.
      Your real home page replaces it in milestone 3. -->
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Astro test page</title>
-  </head>
-  <body>
-    <h1>Astro is working hello goodbye</h1>
-    <p>This is a temporary page. Your real site is still safe in the site folder.</p>
-  </body>
-</html>
+<BaseLayout title="Astro test page" currentTab="Design">
+  <main>
+    <p>The shared layout is working. Your real pages arrive in milestone 3.</p>
+  </main>
+</BaseLayout>

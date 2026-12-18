@@ -1,0 +1,78 @@
+---
+// HEADER: your name, intro, Info button, info panel and page tabs.
+// Edit your bio, work history and contact links here, and every page updates.
+
+// The settings passed in by BaseLayout.astro
+interface Props {
+  currentTab: 'Design' | 'Illustration';
+  isCaseStudy?: boolean;
+}
+const { currentTab, isCaseStudy = false } = Astro.props;
+
+// aria-current tells screen readers where we are, and style.css uses it to
+// underline the tab. "page" = this exact page. "true" = the section this
+// page belongs to, used on case studies.
+const currentValue = isCaseStudy ? 'true' : 'page';
+---
+
+<header>
+  <!-- Your name, linking to the home page. "/" means "the home page".
+       Read the code below as: is this a case study? Then a plain link,
+       because the project title is the h1 (main heading) there.
+       Otherwise your name is the h1. -->
+  {isCaseStudy
+    ? <a class="logo" href="/">James Yap</a>
+    : <h1 class="logo"><a href="/">James Yap</a></h1>
+  }
+
+  <!-- p is a paragraph. br starts a new line. -->
+  <p>
+    Visual designer and artist<br>
+    Open to full-time and freelance work
+  </p>
+
+  <!-- Opens and closes the info panel (see src/scripts/script.js).
+       aria-expanded = is the panel open? Starts as "false".
+       aria-controls = the id of the thing this button opens -->
+  <button type="button" aria-expanded="false" aria-controls="info-panel">Info</button>
+
+  <!-- INFO PANEL: hidden until the Info button is clicked -->
+  <div class="info-panel" id="info-panel">
+    <!-- This inner box holds the three columns -->
+    <div class="info-columns">
+
+      <section class="info-about">
+        <h2>About</h2>
+        <p>Visual designer and artist from Quezon City, Philippines. My creative work spans graphic design and illustration across print, digital, social, web, and 3D. Previously at Canva, I worked with clients such as Disney, Apple, Pinterest, Hasbro, and Urban Outfitters.</p>
+        <p>I have experience bringing together strategy and art direction while organizing workflows across cross-functional teams. My personal illustration practice explores identity, relationships, and culture through mundane but intimate everyday moments.</p>
+      </section>
+
+      <section>
+        <h2>Work</h2>
+        <p>Canva<br>2021 - 2026</p>
+        <p>Cocomilk Studio<br>2020</p>
+        <p>And A Half Design Studio<br>2019</p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <!-- mailto: opens the visitor's email app.
+             target="_blank" opens the link in a new tab. -->
+        <a href="mailto:vellumed@gmail.com">vellumed@gmail.com</a>
+        <a href="https://www.instagram.com/jameshyap" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/in/james-yap-5ab974212/" target="_blank" rel="noopener">Linkedin</a>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- nav holds the links for moving around the site.
+       "undefined" means "leave aria-current off this link". -->
+  <nav>
+    <a href="/" aria-current={currentTab === 'Design' ? currentValue : undefined}>Design</a>
+    <a href="/illustration" aria-current={currentTab === 'Illustration' ? currentValue : undefined}>Illustration</a>
+  </nav>
+</header>
+
+<!-- Makes the Info button open and close the panel -->
+<script src="../scripts/script.js"></script>

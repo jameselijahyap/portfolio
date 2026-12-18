@@ -1,0 +1,53 @@
+---
+// BASE LAYOUT: the frame around every page. It holds the <head>, the header
+// and the footer, so each page only needs its own middle part.
+//
+// A page uses it like this:
+//   <BaseLayout title="Illustration – James Yap" currentTab="Illustration">
+//     ...the page's own content...
+//   </BaseLayout>
+
+// Bring in the pieces this file uses. ".." means "go up one folder".
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/style.css';
+
+// PROPS: the settings a page can pass in, like component properties in Figma.
+// "?" means the setting is optional.
+interface Props {
+  title: string;                          // the text on the browser tab
+  currentTab: 'Design' | 'Illustration';  // which tab to highlight
+  isCaseStudy?: boolean;                  // add this on case study pages
+}
+
+// Read the settings. isCaseStudy is false unless the page says otherwise.
+const { title, currentTab, isCaseStudy = false } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+
+  <!-- HEAD: information about the page. Visitors don't see this part. -->
+  <head>
+    <!-- Lets the page show every kind of character, such as © -->
+    <meta charset="UTF-8">
+    <!-- Makes the page fit the width of phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- The { } puts in the title that the page passed in -->
+    <title>{title}</title>
+
+    <!-- Loads your fonts from your Adobe Fonts web project:
+         Arial Nova Regular and Plantin MT Pro Light -->
+    <link rel="stylesheet" href="https://use.typekit.net/ken6zbk.css">
+  </head>
+
+  <!-- BODY: everything visitors see -->
+  <body>
+    <Header currentTab={currentTab} isCaseStudy={isCaseStudy} />
+
+    <!-- SLOT: the page's own content goes here -->
+    <slot />
+
+    <Footer />
+  </body>
+</html>

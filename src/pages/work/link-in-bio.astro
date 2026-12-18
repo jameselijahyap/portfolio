@@ -1,0 +1,94 @@
+---
+// CASE STUDY. Web address: /work/link-in-bio
+// The header, footer and <head> come from BaseLayout.astro.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Link in Bio – James Yap" currentTab="Design" isCaseStudy>
+
+  <!-- MAIN: the case study -->
+  <main class="case-study">
+
+    <!-- INTRO: one row of the 12-column grid. On desktop: title,
+         summary, then the grey boxes. On phones they stack in this order. -->
+    <section class="intro grid-12">
+      <h1>Link in Bio</h1>
+
+      <div class="summary">
+        <p>A brand new product launch designed specifically for mobile, Link in Bio gives creators and small businesses a dedicated page to share everything in one place with a personalized canva.link URL to match. It is optimized for a mobile-first editing experience, designed around how people share their work, shops, and socials.</p>
+        <p>As campaign lead for template design, I owned creative strategy and direction, design production, and localization, making sure our graphic designers worked closely with the product team throughout. We launched with 30 templates across a range of styles and industries, translated into 17 languages. Our offering features a wide range of layouts like shopfronts, portfolios, and event pages to challenge other competitors.</p>
+        <a class="button" href="https://www.canva.com/templates/?category=tAHEvPENBss" target="_blank" rel="noopener">View templates</a>
+      </div>
+
+      <div class="details">
+        <div>
+          <p class="roles">
+            2026<br>
+            Creative Direction<br>
+            Project Management<br>
+            Graphic Design
+          </p>
+        </div>
+        <div>
+          <p class="label">Design team</p>
+          <p>Liam Gardner, Jeraldine Cabuntas, Chi Delos Santos, Celine Santos</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY: each "row" holds 1, 2 or 3 images or videos.
+         width and height are the file's real size in pixels. They let
+         the browser save the right space before the file loads.
+         loading="lazy" = wait to load until the visitor scrolls near. -->
+
+    <!-- Row 1: one video -->
+    <div class="row">
+      <video autoplay muted loop playsinline width="1828" height="1332"
+             poster="/images/link-in-bio/link-in-bio-shot-01-web.jpg"
+             src="/images/link-in-bio/link-in-bio-shot-01-web.mp4"
+             aria-label="Scrolling wall of Link in Bio templates"></video>
+    </div>
+
+    <!-- Row 2: one video, one photo -->
+    <div class="row">
+      <video autoplay muted loop playsinline width="1080" height="1440"
+             poster="/images/link-in-bio/link-in-bio-shot-04.jpg"
+             src="/images/link-in-bio/link-in-bio-shot-04.mp4"
+             aria-label="Editing a Link in Bio template in Canva"></video>
+      <img src="/images/link-in-bio/link-in-bio-model-mockup-1.webp" width="1545" height="2060" loading="lazy"
+           alt="Person in a denim jacket holding a phone showing a dark green Link in Bio page">
+    </div>
+
+    <!-- Row 3: one photo -->
+    <div class="row">
+      <img src="/images/link-in-bio/link-in-bio-model-mockup-2.webp" width="2504" height="1670" loading="lazy"
+           alt="Hands holding a phone showing a red and pink Link in Bio page">
+    </div>
+
+    <!-- Row 4: two videos -->
+    <div class="row">
+      <video autoplay muted loop playsinline width="1080" height="1080"
+             poster="/images/link-in-bio/link-in-bio-shot-06.jpg"
+             src="/images/link-in-bio/link-in-bio-shot-06.mp4"
+             aria-label="Gaming and author templates on two phones"></video>
+      <video autoplay muted loop playsinline width="1080" height="1080"
+             poster="/images/link-in-bio/link-in-bio-shot-02.jpg"
+             src="/images/link-in-bio/link-in-bio-shot-02.mp4"
+             aria-label="Photographer and streamer templates on two phones"></video>
+    </div>
+
+    <!-- Row 5: two videos -->
+    <div class="row">
+      <video autoplay muted loop playsinline width="1080" height="1080"
+             poster="/images/link-in-bio/link-in-bio-shot-03-web.jpg"
+             src="/images/link-in-bio/link-in-bio-shot-03-web.mp4"
+             aria-label="Art gallery and BrandFlow templates on two phones"></video>
+      <video autoplay muted loop playsinline width="1080" height="1080"
+             poster="/images/link-in-bio/link-in-bio-shot-05.jpg"
+             src="/images/link-in-bio/link-in-bio-shot-05.mp4"
+             aria-label="Real estate and cafe templates on two phones"></video>
+    </div>
+
+  </main>
+
+</BaseLayout>

@@ -1,0 +1,33 @@
+<!-- LIGHTBOX: the full-screen artwork viewer. It stays hidden until
+     src/scripts/lightbox.js opens it and puts the images inside.
+     svg = an icon drawn with code. "M5 5L27 27" means: start at the
+     point 5,5 and draw a line to 27,27. -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Artwork" hidden>
+
+  <button type="button" class="lightbox-close" aria-label="Close">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5L27 27M27 5L5 27"/></svg>
+  </button>
+
+  <div class="lightbox-scroll">
+    <div class="lightbox-track">
+      <!-- The click areas on the left and right -->
+      <div class="lightbox-sides">
+        <button type="button" class="lightbox-previous" aria-label="Previous artwork">
+          <svg viewBox="0 0 16 48" aria-hidden="true"><path d="M15 10L1 24L15 38"/></svg>
+        </button>
+        <button type="button" class="lightbox-next" aria-label="Next artwork">
+          <svg viewBox="0 0 16 48" aria-hidden="true"><path d="M1 10L15 24L1 38"/></svg>
+        </button>
+      </div>
+      <!-- lightbox.js puts the images in here -->
+      <div class="lightbox-images"></div>
+    </div>
+  </div>
+
+  <button type="button" class="lightbox-hint" aria-label="Next image">
+    <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M2 1L16 15L30 1"/></svg>
+  </button>
+</div>
+
+<!-- Makes the lightbox work -->
+<script src="../scripts/lightbox.js"></script>

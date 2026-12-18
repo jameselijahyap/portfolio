@@ -1,13 +1,65 @@
 ---
-// The area between the two --- lines is for code that runs while the site is
-// being built. Visitors never see it. Here it brings in the shared layout.
+// HOME: DESIGN. Web address: /
+// The header, footer and <head> come from BaseLayout.astro.
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<!-- TEMPORARY PAGE: only here to check the shared header and footer.
-     Your real home page replaces it in milestone 3. -->
-<BaseLayout title="Astro test page" currentTab="Design">
-  <main>
-    <p>The shared layout is working. Your real pages arrive in milestone 3.</p>
+<BaseLayout title="James Yap – Visual designer and artist" currentTab="Design">
+
+  <!-- MAIN: the work grid. Each article is one project card. -->
+  <main class="work-grid">
+
+    <!-- Column 1 (left) -->
+    <div>
+      <article>
+        <!-- Wrapping the card in a link makes all of it clickable -->
+        <a href="/work/link-in-bio">
+          <!-- video plays a thumbnail that moves.
+               autoplay muted loop playsinline = starts by itself, silent, on repeat, in place
+               poster = the still image shown while the video loads
+               aria-label = a description for screen readers
+               class = the card shape, set in src/styles/style.css section 6 -->
+          <video class="ratio-4-3" autoplay muted loop playsinline
+                 poster="/images/link-in-bio/link-in-bio-cover.jpg"
+                 src="/images/link-in-bio/link-in-bio-cover.mp4"
+                 aria-label="Scrolling wall of Link in Bio templates"></video>
+          <h2>Link in Bio</h2>
+        </a>
+      </article>
+
+      <article>
+        <a href="/work/apple-music-podcasts">
+          <video class="ratio-2-1" autoplay muted loop playsinline
+                 poster="/images/apple/apple-music-cover.jpg"
+                 src="/images/apple/apple-music-cover.mp4"
+                 aria-label="Canva and Apple Music promotional video"></video>
+          <h2>Canva x Apple Music &amp; Apple Podcasts</h2>
+        </a>
+      </article>
+    </div>
+
+    <!-- Column 2 (right) -->
+    <div>
+      <article>
+        <a href="/work/disney-brand-partnerships">
+          <!-- img shows a picture. alt describes it for screen readers. -->
+          <img class="ratio-16-9" src="/images/disney/disney-hero.jpg"
+               alt="Person browsing Disney templates in Canva on a laptop">
+          <h2>Disney Brand Partnerships</h2>
+        </a>
+      </article>
+
+      <article>
+        <a href="/work/pinterest-predicts">
+          <video class="ratio-16-9" autoplay muted loop playsinline
+                 poster="/images/pinterest-predicts/pinterest-predicts-hero.webp"
+                 src="/images/pinterest-predicts/pinterest-predicts-hero.mp4"
+                 aria-label="Pinterest Predicts 2025 logo surrounded by Canva templates"></video>
+          <h2>Pinterest Predicts</h2>
+        </a>
+      </article>
+    </div>
+
   </main>
+
 </BaseLayout>

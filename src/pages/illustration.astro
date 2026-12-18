@@ -1,0 +1,138 @@
+---
+// HOME: ILLUSTRATION. Web address: /illustration
+// The header, footer and <head> come from BaseLayout.astro.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Lightbox from '../components/Lightbox.astro';
+---
+
+<BaseLayout title="Illustration – James Yap" currentTab="Illustration">
+
+  <!-- MAIN: the artworks. Each figure is one card.
+       style="order: N" = the card's place on phones, and in the
+       full-screen viewer.
+       The link goes to the large image. lightbox.js opens it on this
+       page instead, but the link still works without JavaScript.
+       data-extra = more images to show below the first one. For
+       several, put a comma between them.
+       loading="lazy" = wait to load until the visitor scrolls near. -->
+  <main class="work-grid">
+
+    <!-- Column 1 -->
+    <div class="col">
+      <figure class="card" style="order: 1">
+        <a class="lightbox-link" href="/images/illustration/sutherland.webp">
+          <img src="/images/illustration/sutherland.jpg"
+               alt="Sutherland, three people waiting apart on a train platform at sunset"
+               style="aspect-ratio: 4 / 5">
+        </a>
+        <figcaption>
+          <p class="card-title">Sutherland</p>
+        </figcaption>
+      </figure>
+
+      <figure class="card" style="order: 4">
+        <a class="lightbox-link" href="/images/illustration/eleventh-line-1.webp"
+           data-extra="/images/illustration/eleventh-line-2.webp">
+          <img src="/images/illustration/eleventh-line.jpg" loading="lazy"
+               alt="Eleventh Line, two men looking at each other inside a blue metro carriage in winter"
+               style="aspect-ratio: 16 / 9">
+        </a>
+        <figcaption>
+          <p class="card-title">Eleventh Line</p>
+        </figcaption>
+      </figure>
+
+      <figure class="card" style="order: 7">
+        <a class="lightbox-link" href="/images/illustration/the-kingmaker.webp">
+          <img src="/images/illustration/the-kingmaker.jpg" loading="lazy"
+               alt="The Kingmaker, film poster of a woman in a pink gown seated between a lioness and a white tiger"
+               style="aspect-ratio: 2 / 3">
+        </a>
+        <figcaption>
+          <p class="card-title">The Kingmaker</p>
+          <p class="card-description"><a href="https://x.com/filmposterzine" target="_blank" rel="noopener">Cinematographics</a>, a film poster zine</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="col">
+      <figure class="card" style="order: 2">
+        <a class="lightbox-link" href="/images/illustration/valentines-1.webp"
+           data-extra="/images/illustration/valentines-2.webp">
+          <img src="/images/illustration/valentines.jpg"
+               alt="Valentines, two women posting a letter together outside a small Japanese post office"
+               style="aspect-ratio: 4 / 5">
+        </a>
+        <figcaption>
+          <p class="card-title">Valentines</p>
+        </figcaption>
+      </figure>
+
+      <figure class="card" style="order: 5">
+        <a class="lightbox-link" href="/images/illustration/i-lost-a-friend.webp">
+          <img src="/images/illustration/i-lost-a-friend.jpg" loading="lazy"
+               alt="I Lost a Friend, a woman on a swing seen from behind, between two figures in shadow"
+               style="aspect-ratio: 3 / 2">
+        </a>
+        <figcaption>
+          <p class="card-title">I Lost a Friend</p>
+        </figcaption>
+      </figure>
+
+      <figure class="card" style="order: 8">
+        <a class="lightbox-link" href="/images/illustration/pua-tiong-chiu.webp">
+          <img src="/images/illustration/pua-tiong-chiu.jpg" loading="lazy"
+               alt="Pua Tiong Chiu, six dice in a bowl, surrounded by tiny people, mooncakes and hopia"
+               style="aspect-ratio: 4 / 5">
+        </a>
+        <figcaption>
+          <p class="card-title">Pua Tiong Chiu</p>
+          <p class="card-description"><a href="https://www.indiegogo.com/en/projects/thelegaciesteam/celebration-an-asian-pacific-anthology" target="_blank" rel="noopener">Celebration</a>, an anthology zine by the Legacies Team, a non-profit elevating voices of Asian and Pacific creators</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="col">
+      <figure class="card" style="order: 3">
+        <a class="lightbox-link" href="/images/illustration/slow-hour.webp">
+          <img src="/images/illustration/slow-hour.jpg"
+               alt="Slow Hour, a cook and a customer talking at the counter of a warmly lit dumpling shop"
+               style="aspect-ratio: 4 / 5">
+        </a>
+        <figcaption>
+          <p class="card-title">Slow Hour</p>
+        </figcaption>
+      </figure>
+
+      <figure class="card" style="order: 6">
+        <a class="lightbox-link" href="/images/illustration/pocofino.webp">
+          <img src="/images/illustration/pocofino.jpg" loading="lazy"
+               alt="Pocofino, a seaside town where one building is a giant coffee pot, framed by coffee branches"
+               style="aspect-ratio: 4 / 5">
+        </a>
+        <figcaption>
+          <p class="card-title">Pocofino</p>
+        </figcaption>
+      </figure>
+
+      <figure class="card" style="order: 9">
+        <a class="lightbox-link" href="/images/illustration/tapsilogan.webp">
+          <img src="/images/illustration/tapsilogan.jpg" loading="lazy"
+               alt="Tapsilogan, two women cooking garlic rice, eggs and beef at a Filipino eatery"
+               style="aspect-ratio: 11 / 17">
+        </a>
+        <figcaption>
+          <p class="card-title">Tapsilogan</p>
+          <p class="card-description"><a href="https://www.indiegogo.com/en/projects/farrahsu/family-style-zine-an-aapi-food-anthology" target="_blank" rel="noopener">Family Style Zine</a>, a publication about the histories behind AAPI foods</p>
+        </figcaption>
+      </figure>
+    </div>
+
+  </main>
+
+  <!-- The full-screen artwork viewer. Only this page needs it. -->
+  <Lightbox />
+
+</BaseLayout>

@@ -1,0 +1,97 @@
+---
+// CASE STUDY. Web address: /work/pinterest-predicts
+// The header, footer and <head> come from BaseLayout.astro.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Pinterest Predicts – James Yap" currentTab="Design" isCaseStudy>
+
+  <!-- MAIN: the case study -->
+  <main class="case-study">
+
+    <!-- INTRO: one row of the 12-column grid. On desktop: title,
+         summary, then the grey boxes. On phones they stack in this order. -->
+    <section class="intro grid-12">
+      <h1>Pinterest Predicts</h1>
+
+      <div class="summary">
+        <p>Pinterest Predicts is an annual trend forecast using consumer insights and predictive analytics. In 2025, Pinterest and Canva partnered to bring these trends to life with exciting, useful templates for parties, presentations, and more.</p>
+        <p>I mainly designed templates for the Rococo Revival collection which features opulent decorative aesthetics inspired by the Late Baroque period.</p>
+        <a class="button" href="https://www.canva.com/p/pinterest/" target="_blank" rel="noopener">View templates</a>
+      </div>
+
+      <div class="details">
+        <div>
+          <p class="roles">
+            2025<br>
+            Graphic Design
+          </p>
+        </div>
+        <div>
+          <p class="label">Design team</p>
+          <p>Alberto Cinco, Kaitlyn Tapia</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY: each "row" holds 1, 2 or 3 images or videos.
+         Add "swipe" to the class to make it swipe sideways on phones.
+         width and height are the file's real size in pixels. They let
+         the browser save the right space before the file loads.
+         loading="lazy" = wait to load until the visitor scrolls near. -->
+
+    <!-- Row 1: Pinterest Predicts video -->
+    <div class="row">
+      <video autoplay muted loop playsinline width="1920" height="1080"
+             poster="/images/pinterest-predicts/pinterest-predicts-hero.webp"
+             src="/images/pinterest-predicts/pinterest-predicts-hero.mp4"
+             aria-label="Pinterest Predicts 2025 logo surrounded by Canva templates"></video>
+    </div>
+
+    <!-- Row 2: three trend covers (swipe on phones) -->
+    <div class="row swipe">
+      <img src="/images/pinterest-predicts/pinterest-predicts-aura-beauty.jpg" width="736" height="1104" loading="lazy"
+           alt="Aura Beauty template collection">
+      <img src="/images/pinterest-predicts/pinterest-predicts-dolled-up.jpg" width="736" height="1104" loading="lazy"
+           alt="Dolled Up template collection">
+      <img src="/images/pinterest-predicts/pinterest-predicts-primary-play.jpg" width="736" height="1104" loading="lazy"
+           alt="Primary Play template collection">
+    </div>
+
+    <!-- Row 3: Rococo Revival cover -->
+    <div class="row">
+      <img src="/images/pinterest-predicts/pinterest-predicts-rococo-revival-thumbnail.webp" width="2048" height="1536" loading="lazy"
+           alt="Rococo Revival template collection with ornate invitations and a menu">
+    </div>
+
+    <!-- Row 4: one image, one video (swipe on phones) -->
+    <div class="row swipe">
+      <img src="/images/pinterest-predicts/pinterest-predicts-wedding-pinterest-pin.webp" width="1000" height="1500" loading="lazy"
+           alt="Pink Pinterest Pin template titled 3 Tips for an Epic 30 and Flirty Party">
+      <video autoplay muted loop playsinline width="560" height="840"
+             poster="/images/pinterest-predicts/pinterest-predicts-instagram-story-web.jpg"
+             src="/images/pinterest-predicts/pinterest-predicts-instagram-story-web.mp4"
+             aria-label="Wedding Instagram story template"></video>
+    </div>
+
+    <!-- Row 5: photobook video -->
+    <div class="row">
+      <video autoplay muted loop playsinline width="2400" height="1600"
+             poster="/images/pinterest-predicts/pinterest-predicts-wedding-photobook.webp"
+             src="/images/pinterest-predicts/pinterest-predicts-wedding-photobook.mp4"
+             aria-label="Wedding photobook template with ornate pink borders"></video>
+    </div>
+
+    <!-- Row 6: one image, one video -->
+    <div class="row">
+      <img src="/images/pinterest-predicts/pinterest-predicts-wedding-place-cards.webp" width="2400" height="2400" loading="lazy"
+           alt="Two wedding place cards with blue floral decoration">
+      <video autoplay muted loop playsinline width="1080" height="1080"
+             poster="/images/pinterest-predicts/pinterest-predicts-wedding-instagram-post.jpg"
+             src="/images/pinterest-predicts/pinterest-predicts-wedding-instagram-post.mp4"
+             aria-label="Wedding Instagram post template"></video>
+    </div>
+
+  </main>
+
+</BaseLayout>

@@ -1,0 +1,119 @@
+---
+// CASE STUDY TEMPLATE: makes every page in /work/.
+// The words, photos and videos come from the files in src/content/work/.
+// Change this file to change the design of ALL case studies.
+// The header, footer and <head> come from BaseLayout.astro.
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import * as sizes from '../../image-sizes.js';
+
+// Make one page for each content file. The file's name becomes the [slug],
+// the last part of the web address: link-in-bio.md makes /work/link-in-bio.
+export async function getStaticPaths() {
+  const projects = await getCollection('work');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+// The project this page is for
+const { project } = Astro.props;
+const { title, year, roles, designTeam, button, gallery } = project.data;
+
+// The summary: the text under the second --- in the content file
+const { Content: Summary } = await render(project);
+
+// Is there a Vimeo video anywhere in the gallery?
+const hasVimeo = gallery.some((block) => 'row' in block && block.row.some((item) => 'vimeo' in item));
+
+// How wide are the photos in a row? It depends on how many share it.
+function photoSizes(count: number, swipe: boolean) {
+  if (count === 3) return swipe ? sizes.thirdSwipe : sizes.third;
+  if (count === 2) return swipe ? sizes.halfSwipe : sizes.half;
+  return sizes.full;
+}
+---
+
+<BaseLayout title={`${title} – James Yap`} currentTab="Design" isCaseStudy>
+
+  <!-- MAIN: the case study -->
+  <main class="case-study">
+
+    <!-- INTRO: one row of the 12-column grid. On desktop: title,
+         summary, then the grey boxes. On phones they stack in this order. -->
+    <section class="intro grid-12">
+      <h1>{title}</h1>
+
+      <div class="summary">
+        <Summary />
+        <a class="button" href={button.link} target="_blank" rel="noopener">{button.label}</a>
+      </div>
+
+      <div class="details">
+        <div>
+          <!-- The year, then each role on its own line (br = new line) -->
+          <p class="roles">{year}{roles.map((role) => <><br>{role}</>)}</p>
+        </div>
+        <div>
+          <p class="label">Design team</p>
+          <p>{designTeam}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY: goes through the content file's gallery list from top to
+         bottom. "map" means "do this for each one". -->
+    {gallery.map((block, index) =>
+      'text' in block ? (
+        // A block of text. It reuses the intro layout, so it lines up
+        // with the summary above.
+        <section class="intro grid-12">
+          <div class="summary">
+            <p>{block.text}</p>
+            <a class="button" href={block.button.link} target="_blank" rel="noopener">{block.button.label}</a>
+          </div>
+        </section>
+      ) : (
+        // A row of 1 to 3 photos or videos
+        <div class:list={['row', { swipe: block.swipe }]}>
+          {block.row.map((item) => {
+            // Photo. Photos in the first row load straight away (priority).
+            // The rest wait until the visitor scrolls near.
+            if ('image' in item) return (
+              <Image src={item.image} alt={item.description}
+                     sizes={photoSizes(block.row.length, block.swipe)}
+                     priority={index === 0} />
+            );
+
+            // Video that plays by itself, silently, on repeat. width and
+            // height let the browser save the right space before it loads.
+            if ('video' in item) return (
+              <video autoplay muted loop playsinline
+                     width={item.width} height={item.height}
+                     poster={`/videos/${project.id}/${item.poster}`}
+                     src={`/videos/${project.id}/${item.video}`}
+                     aria-label={item.description}></video>
+            );
+
+            // Vimeo video, with sound. An <iframe> is a window onto another
+            // website: here, Vimeo's player. The visitor presses play.
+            return (
+              <iframe src={`https://player.vimeo.com/video/${item.vimeo}?autopause=0&player_id=0&app_id=58479`}
+                      title={item.description}
+                      allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            );
+          })}
+        </div>
+      )
+    )}
+
+  </main>
+
+  <!-- Vimeo's own script, only on pages that need it.
+       is:inline = leave this script exactly as it is -->
+  {hasVimeo && <script is:inline src="https://player.vimeo.com/api/player.js" defer></script>}
+
+</BaseLayout>

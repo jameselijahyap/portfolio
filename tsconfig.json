@@ -1,0 +1,7 @@
+{
+  // Helps your code editor understand Astro files and spot typos.
+  // Visitors never see this, and you shouldn't need to change it.
+  "extends": "astro/tsconfigs/base",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", "site"]
+}

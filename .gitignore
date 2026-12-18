@@ -2,3 +2,12 @@
 
 # Mac Finder settings, made automatically in every folder you open
 .DS_Store
+
+# Astro and the other tools it needs, downloaded by "npm install"
+node_modules/
+
+# The finished site, made by "npm run build"
+dist/
+
+# Astro's own working files
+.astro/

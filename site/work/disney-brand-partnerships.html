@@ -1,0 +1,171 @@
+<!-- Tells the browser this is a modern HTML page -->
+<!DOCTYPE html>
+<html lang="en">
+
+  <!-- HEAD: information about the page. Visitors don't see this part. -->
+  <head>
+    <!-- Lets the page show every kind of character, such as © -->
+    <meta charset="UTF-8">
+    <!-- Makes the page fit the width of phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- The text shown on the browser tab -->
+    <title>Disney Brand Partnerships – James Yap</title>
+
+    <!-- Loads your fonts from your Adobe Fonts web project:
+         Arial Nova Regular and Plantin MT Pro Light -->
+    <link rel="stylesheet" href="https://use.typekit.net/ken6zbk.css">
+    <!-- Connects our own styles. This page is inside the "work" folder,
+         and ../ means "go up one folder" to find the shared files. -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- Connects our JavaScript, which makes the Info button work.
+         defer = wait until the page has been read before running it -->
+    <script src="../script.js" defer></script>
+  </head>
+
+  <!-- BODY: everything visitors see -->
+  <body>
+
+    <!-- HEADER: your name, intro, Info button and page tabs -->
+    <header>
+      <!-- Here your name is a link back to the home page. The h1 (main
+           heading) on this page is the project title, further down. -->
+      <a class="logo" href="../index.html">James Yap</a>
+
+      <!-- p is a paragraph. br starts a new line. -->
+      <p>
+        Visual designer and artist<br>
+        Open to full-time and freelance work
+      </p>
+
+      <!-- Opens and closes the info panel (see script.js).
+           aria-expanded = is the panel open? Starts as "false".
+           aria-controls = the id of the thing this button opens -->
+      <button type="button" aria-expanded="false" aria-controls="info-panel">Info</button>
+
+      <!-- INFO PANEL: hidden until the Info button is clicked -->
+      <div class="info-panel" id="info-panel">
+        <!-- This inner box holds the three columns -->
+        <div class="info-columns">
+
+          <section class="info-about">
+            <h2>About</h2>
+            <p>Visual designer and artist from Quezon City, Philippines. My creative work spans graphic design and illustration across print, digital, social, web, and 3D. Previously at Canva, I worked with clients such as Disney, Apple, Pinterest, Hasbro, and Urban Outfitters.</p>
+            <p>I have experience bringing together strategy and art direction while organizing workflows across cross-functional teams. My personal illustration practice explores identity, relationships, and culture through mundane but intimate everyday moments.</p>
+          </section>
+
+          <section>
+            <h2>Work</h2>
+            <p>Canva<br>2021 - 2026</p>
+            <p>Cocomilk Studio<br>2020</p>
+            <p>And A Half Design Studio<br>2019</p>
+          </section>
+
+          <section>
+            <h2>Contact</h2>
+            <!-- mailto: opens the visitor's email app.
+                 target="_blank" opens the link in a new tab. -->
+            <a href="mailto:vellumed@gmail.com">vellumed@gmail.com</a>
+            <a href="https://www.instagram.com/jameshyap" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.linkedin.com/in/james-yap-5ab974212/" target="_blank" rel="noopener">Linkedin</a>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- nav holds the links for moving around the site -->
+      <nav>
+        <!-- a is a link. ../ means "go up one folder". -->
+        <!-- aria-current="true" marks the section this page belongs to -->
+        <a href="../index.html" aria-current="true">Design</a>
+        <a href="../illustration.html">Illustration</a>
+      </nav>
+    </header>
+
+    <!-- MAIN: the case study -->
+    <main class="case-study">
+
+      <!-- INTRO: one row of the 12-column grid. On desktop: title,
+           summary, then the grey boxes. On phones they stack in this order. -->
+      <section class="intro grid-12">
+        <h1>Disney Brand Partnerships</h1>
+
+        <div class="summary">
+          <p>The Canva Content Partnerships team collaborates with leading brands to create integrated content for our users that boost partners’ visibility and engagement. One of the major goals of our biggest brand partnerships is to bring iconic IP into the hands of our community in a way that lets them create, not just consume. With the Walt Disney Company, we brought to Canva your favorite characters from Disney, Marvel, Pixar, Star Wars, and 20th Century Studios.</p>
+          <p>We worked closely to facilitate the download, export, metadata, and set-up of Disney’s style guides and assets. From these, I designed hundreds of templates from Instagram stories to phone wallpapers to apparel and stickers for beloved properties and tie-ins with new releases such as the Fantastic Four, Toy Story 5, and Zootopia 2.</p>
+          <a class="button" href="https://www.canva.com/p/disney/" target="_blank" rel="noopener">View templates</a>
+        </div>
+
+        <div class="details">
+          <div>
+            <p class="roles">
+              2025<br>
+              Graphic Design
+            </p>
+          </div>
+          <div>
+            <p class="label">Design team</p>
+            <p>Alberto Cinco, Nayomi Kawahara, April Manalang, Kaitlyn Tapia</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY: each "row" holds 1, 2 or 3 images or videos.
+           width and height are the file's real size in pixels. They let
+           the browser save the right space before the file loads.
+           loading="lazy" = wait to load until the visitor scrolls near. -->
+
+      <!-- Row 1: Disney on Canva photo -->
+      <div class="row">
+        <img src="../images/disney/disney-hero.jpg" width="1920" height="1080"
+             alt="Person browsing Disney templates in Canva on a laptop">
+      </div>
+
+      <!-- Row 2: Marvel templates video -->
+      <div class="row">
+        <video autoplay muted loop playsinline width="1280" height="720"
+               poster="../images/disney/disney-marvel-templates.jpg"
+               src="../images/disney/disney-marvel-templates.mp4"
+               aria-label="Marvel templates including Spider-Man and the Fantastic Four"></video>
+      </div>
+
+      <!-- Row 3: Marvel templates image -->
+      <div class="row">
+        <img src="../images/disney/disney-marvel-templates.webp" width="1920" height="1080" loading="lazy"
+             alt="Marvel classroom stickers beside a Captain Marvel poster being edited in Canva">
+      </div>
+
+      <!-- Row 4: Toy Story printables image -->
+      <div class="row">
+        <img src="../images/disney/disney-toy-story-printables.avif" width="1680" height="945" loading="lazy"
+             alt="Toy Story designs printed on notebooks, mugs, tote bags and clothing">
+      </div>
+
+      <!-- Row 5: Toy Story templates video -->
+      <div class="row">
+        <video autoplay muted loop playsinline width="1920" height="1080"
+               poster="../images/disney/disney-toy-story-templates.jpg"
+               src="../images/disney/disney-toy-story-templates.mp4"
+               aria-label="Toy Story templates featuring Woody and Buzz Lightyear"></video>
+      </div>
+
+      <!-- Row 6: Zootopia invitations -->
+      <div class="row">
+        <img src="../images/disney/disney-zootopia-thumbnail-1.webp" width="2880" height="1620" loading="lazy"
+             alt="Zootopia birthday party invitation templates">
+      </div>
+
+      <!-- Row 7: Zootopia posters -->
+      <div class="row">
+        <img src="../images/disney/disney-zootopia-thumbnail-2.webp" width="2880" height="1620" loading="lazy"
+             alt="Three Zootopia templates featuring Judy Hopps and Nick Wilde">
+      </div>
+
+    </main>
+
+    <!-- FOOTER: the line at the bottom of the page -->
+    <footer>
+      <p>James Yap © 2026</p>
+    </footer>
+
+  </body>
+</html>

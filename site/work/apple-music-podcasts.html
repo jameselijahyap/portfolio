@@ -1,0 +1,207 @@
+<!-- Tells the browser this is a modern HTML page -->
+<!DOCTYPE html>
+<html lang="en">
+
+  <!-- HEAD: information about the page. Visitors don't see this part. -->
+  <head>
+    <!-- Lets the page show every kind of character, such as © -->
+    <meta charset="UTF-8">
+    <!-- Makes the page fit the width of phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- The text shown on the browser tab -->
+    <title>Canva x Apple Music &amp; Apple Podcasts – James Yap</title>
+
+    <!-- Loads your fonts from your Adobe Fonts web project:
+         Arial Nova Regular and Plantin MT Pro Light -->
+    <link rel="stylesheet" href="https://use.typekit.net/ken6zbk.css">
+    <!-- Connects our own styles. This page is inside the "work" folder,
+         and ../ means "go up one folder" to find the shared files. -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- Connects our JavaScript, which makes the Info button work.
+         defer = wait until the page has been read before running it -->
+    <script src="../script.js" defer></script>
+    <!-- Vimeo's own script, part of its embed code -->
+    <script src="https://player.vimeo.com/api/player.js" defer></script>
+  </head>
+
+  <!-- BODY: everything visitors see -->
+  <body>
+
+    <!-- HEADER: your name, intro, Info button and page tabs -->
+    <header>
+      <!-- Here your name is a link back to the home page. The h1 (main
+           heading) on this page is the project title, further down. -->
+      <a class="logo" href="../index.html">James Yap</a>
+
+      <!-- p is a paragraph. br starts a new line. -->
+      <p>
+        Visual designer and artist<br>
+        Open to full-time and freelance work
+      </p>
+
+      <!-- Opens and closes the info panel (see script.js).
+           aria-expanded = is the panel open? Starts as "false".
+           aria-controls = the id of the thing this button opens -->
+      <button type="button" aria-expanded="false" aria-controls="info-panel">Info</button>
+
+      <!-- INFO PANEL: hidden until the Info button is clicked -->
+      <div class="info-panel" id="info-panel">
+        <!-- This inner box holds the three columns -->
+        <div class="info-columns">
+
+          <section class="info-about">
+            <h2>About</h2>
+            <p>Visual designer and artist from Quezon City, Philippines. My creative work spans graphic design and illustration across print, digital, social, web, and 3D. Previously at Canva, I worked with clients such as Disney, Apple, Pinterest, Hasbro, and Urban Outfitters.</p>
+            <p>I have experience bringing together strategy and art direction while organizing workflows across cross-functional teams. My personal illustration practice explores identity, relationships, and culture through mundane but intimate everyday moments.</p>
+          </section>
+
+          <section>
+            <h2>Work</h2>
+            <p>Canva<br>2021 - 2026</p>
+            <p>Cocomilk Studio<br>2020</p>
+            <p>And A Half Design Studio<br>2019</p>
+          </section>
+
+          <section>
+            <h2>Contact</h2>
+            <!-- mailto: opens the visitor's email app.
+                 target="_blank" opens the link in a new tab. -->
+            <a href="mailto:vellumed@gmail.com">vellumed@gmail.com</a>
+            <a href="https://www.instagram.com/jameshyap" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.linkedin.com/in/james-yap-5ab974212/" target="_blank" rel="noopener">Linkedin</a>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- nav holds the links for moving around the site -->
+      <nav>
+        <!-- a is a link. ../ means "go up one folder". -->
+        <!-- aria-current="true" marks the section this page belongs to -->
+        <a href="../index.html" aria-current="true">Design</a>
+        <a href="../illustration.html">Illustration</a>
+      </nav>
+    </header>
+
+    <!-- MAIN: the case study -->
+    <main class="case-study">
+
+      <!-- INTRO: one row of the 12-column grid. On desktop: title,
+           summary, then the grey boxes. On phones they stack in this order. -->
+      <section class="intro grid-12">
+        <h1>Canva x Apple Music &amp; Apple Podcasts</h1>
+
+        <div class="summary">
+          <p>Canva partnered with Apple Music and Apple Podcasts to provide creators templates built to their platforms’ specs, ready to submit straight from Canva. We also worked with Marketing to produce webpages promoting both launches.</p>
+          <p>For Apple Music, we designed templates across genres such as hip-hop, country, pop, and metal from cover art and artist images to social posts, ads, and merch. We also created new Album Page and Artist Page document types on Canva across iPhone, iPad, Mac, and TV platform requirements.</p>
+          <a class="button" href="https://www.canva.com/partners/apple-music/" target="_blank" rel="noopener">View Apple Music</a>
+        </div>
+
+        <div class="details">
+          <div>
+            <p class="roles">
+              2025<br>
+              Brand Identity<br>
+              Creative Direction<br>
+              Graphic Design<br>
+              Web Design
+            </p>
+          </div>
+          <div>
+            <p class="label">Design team</p>
+            <p>Andrea Arceo, JC Alvero</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY: each "row" holds 1, 2 or 3 images or videos.
+           width and height are the file's real size in pixels. They let
+           the browser save the right space before the file loads.
+           loading="lazy" = wait to load until the visitor scrolls near. -->
+
+      <!-- Row 1: hype reel, with sound. An <iframe> is a window onto
+           another website: here, Vimeo's video player. The visitor
+           presses play. Its shape is set in style.css (.row iframe). -->
+      <div class="row">
+        <iframe src="https://player.vimeo.com/video/1256073091?autopause=0&amp;player_id=0&amp;app_id=58479"
+                title="Canva and Apple launch reel showing music and podcast templates"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+
+      <!-- Row 2: Apple Music webpage on a laptop -->
+      <div class="row">
+        <video autoplay muted loop playsinline width="1920" height="1080"
+               poster="../images/apple/apple-music-laptop-mockup.jpg"
+               src="../images/apple/apple-music-laptop-mockup.mp4"
+               aria-label="Canva webpage for Apple Music scrolling on a laptop"></video>
+      </div>
+
+      <!-- Row 3: one video, one photo -->
+      <div class="row">
+        <video autoplay muted loop playsinline width="1246" height="1662"
+               poster="../images/apple/apple-music-phone-mockup.jpg"
+               src="../images/apple/apple-music-phone-mockup.mp4"
+               aria-label="Apple Music artist page for The Pastel Rebellion on a phone"></video>
+        <img src="../images/apple/apple-music-tshirt-mockup.webp" width="1800" height="2400" loading="lazy"
+             alt="Man wearing a white T-shirt that reads Synthwave Saved Me">
+      </div>
+
+      <!-- Row 4: album art carousel -->
+      <div class="row">
+        <video autoplay muted loop playsinline width="1920" height="1080"
+               poster="../images/apple/apple-music-album-art-carousel-web.jpg"
+               src="../images/apple/apple-music-album-art-carousel-web.mp4"
+               aria-label="Carousel of album cover art"></video>
+      </div>
+
+      <!-- Row 5: Apple Podcasts video -->
+      <div class="row">
+        <video autoplay muted loop playsinline width="2036" height="1016"
+               poster="../images/apple/apple-podcasts-hero-web.jpg"
+               src="../images/apple/apple-podcasts-hero-web.mp4"
+               aria-label="Canva and Apple Podcasts promotional video"></video>
+      </div>
+
+      <!-- Second block of text. It reuses the intro layout without the
+           title or grey boxes, so the text lines up with the summary above. -->
+      <section class="intro grid-12">
+        <div class="summary">
+          <p>The Apple Podcasts collection includes show covers, episode art, channel logos across genres such as true crime, news, and comedy. We also made social media templates to amplify your brand online.</p>
+          <a class="button" href="https://www.canva.com/partners/apple-podcasts/" target="_blank" rel="noopener">View Apple Podcasts</a>
+        </div>
+      </section>
+
+      <!-- Row 6: podcast templates webpage -->
+      <div class="row">
+        <video autoplay muted loop playsinline width="1440" height="900"
+               poster="../images/apple/apple-podcasts-template-interface-web.jpg"
+               src="../images/apple/apple-podcasts-template-interface-web.mp4"
+               aria-label="Grid of podcast cover templates on the Canva webpage"></video>
+      </div>
+
+      <!-- Row 7: two photos -->
+      <div class="row">
+        <img src="../images/apple/apple-podcasts-phone-mockup-1.webp" width="1249" height="1249" loading="lazy"
+             alt="Hand holding a phone showing the Societal Soundwaves podcast">
+        <img src="../images/apple/apple-podcasts-phone-mockup-2.webp" width="1243" height="1243" loading="lazy"
+             alt="Person holding a phone showing podcast episodes">
+      </div>
+
+      <!-- Row 8: podcast stories -->
+      <div class="row">
+        <video autoplay muted loop playsinline width="1920" height="1080"
+               poster="../images/apple/apple-podcasts-stories-web.jpg"
+               src="../images/apple/apple-podcasts-stories-web.mp4"
+               aria-label="Social media story templates for podcasts"></video>
+      </div>
+
+    </main>
+
+    <!-- FOOTER: the line at the bottom of the page -->
+    <footer>
+      <p>James Yap © 2026</p>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,178 @@
+<!-- Tells the browser this is a modern HTML page -->
+<!DOCTYPE html>
+<html lang="en">
+
+  <!-- HEAD: information about the page. Visitors don't see this part. -->
+  <head>
+    <!-- Lets the page show every kind of character, such as © -->
+    <meta charset="UTF-8">
+    <!-- Makes the page fit the width of phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- The text shown on the browser tab -->
+    <title>Pinterest Predicts – James Yap</title>
+
+    <!-- Loads your fonts from your Adobe Fonts web project:
+         Arial Nova Regular and Plantin MT Pro Light -->
+    <link rel="stylesheet" href="https://use.typekit.net/ken6zbk.css">
+    <!-- Connects our own styles. This page is inside the "work" folder,
+         and ../ means "go up one folder" to find the shared files. -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- Connects our JavaScript, which makes the Info button work.
+         defer = wait until the page has been read before running it -->
+    <script src="../script.js" defer></script>
+  </head>
+
+  <!-- BODY: everything visitors see -->
+  <body>
+
+    <!-- HEADER: your name, intro, Info button and page tabs -->
+    <header>
+      <!-- Here your name is a link back to the home page. The h1 (main
+           heading) on this page is the project title, further down. -->
+      <a class="logo" href="../index.html">James Yap</a>
+
+      <!-- p is a paragraph. br starts a new line. -->
+      <p>
+        Visual designer and artist<br>
+        Open to full-time and freelance work
+      </p>
+
+      <!-- Opens and closes the info panel (see script.js).
+           aria-expanded = is the panel open? Starts as "false".
+           aria-controls = the id of the thing this button opens -->
+      <button type="button" aria-expanded="false" aria-controls="info-panel">Info</button>
+
+      <!-- INFO PANEL: hidden until the Info button is clicked -->
+      <div class="info-panel" id="info-panel">
+        <!-- This inner box holds the three columns -->
+        <div class="info-columns">
+
+          <section class="info-about">
+            <h2>About</h2>
+            <p>Visual designer and artist from Quezon City, Philippines. My creative work spans graphic design and illustration across print, digital, social, web, and 3D. Previously at Canva, I worked with clients such as Disney, Apple, Pinterest, Hasbro, and Urban Outfitters.</p>
+            <p>I have experience bringing together strategy and art direction while organizing workflows across cross-functional teams. My personal illustration practice explores identity, relationships, and culture through mundane but intimate everyday moments.</p>
+          </section>
+
+          <section>
+            <h2>Work</h2>
+            <p>Canva<br>2021 - 2026</p>
+            <p>Cocomilk Studio<br>2020</p>
+            <p>And A Half Design Studio<br>2019</p>
+          </section>
+
+          <section>
+            <h2>Contact</h2>
+            <!-- mailto: opens the visitor's email app.
+                 target="_blank" opens the link in a new tab. -->
+            <a href="mailto:vellumed@gmail.com">vellumed@gmail.com</a>
+            <a href="https://www.instagram.com/jameshyap" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.linkedin.com/in/james-yap-5ab974212/" target="_blank" rel="noopener">Linkedin</a>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- nav holds the links for moving around the site -->
+      <nav>
+        <!-- a is a link. ../ means "go up one folder". -->
+        <!-- aria-current="true" marks the section this page belongs to -->
+        <a href="../index.html" aria-current="true">Design</a>
+        <a href="../illustration.html">Illustration</a>
+      </nav>
+    </header>
+
+    <!-- MAIN: the case study -->
+    <main class="case-study">
+
+      <!-- INTRO: one row of the 12-column grid. On desktop: title,
+           summary, then the grey boxes. On phones they stack in this order. -->
+      <section class="intro grid-12">
+        <h1>Pinterest Predicts</h1>
+
+        <div class="summary">
+          <p>Pinterest Predicts is an annual trend forecast using consumer insights and predictive analytics. In 2025, Pinterest and Canva partnered to bring these trends to life with exciting, useful templates for parties, presentations, and more.</p>
+          <p>I mainly designed templates for the Rococo Revival collection which features opulent decorative aesthetics inspired by the Late Baroque period.</p>
+          <a class="button" href="https://www.canva.com/p/pinterest/" target="_blank" rel="noopener">View templates</a>
+        </div>
+
+        <div class="details">
+          <div>
+            <p class="roles">
+              2025<br>
+              Graphic Design
+            </p>
+          </div>
+          <div>
+            <p class="label">Design team</p>
+            <p>Alberto Cinco, Kaitlyn Tapia</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY: each "row" holds 1, 2 or 3 images or videos.
+           Add "swipe" to the class to make it swipe sideways on phones.
+           width and height are the file's real size in pixels. They let
+           the browser save the right space before the file loads.
+           loading="lazy" = wait to load until the visitor scrolls near. -->
+
+      <!-- Row 1: Pinterest Predicts video -->
+      <div class="row">
+        <video autoplay muted loop playsinline width="1920" height="1080"
+               poster="../images/pinterest-predicts/pinterest-predicts-hero.webp"
+               src="../images/pinterest-predicts/pinterest-predicts-hero.mp4"
+               aria-label="Pinterest Predicts 2025 logo surrounded by Canva templates"></video>
+      </div>
+
+      <!-- Row 2: three trend covers (swipe on phones) -->
+      <div class="row swipe">
+        <img src="../images/pinterest-predicts/pinterest-predicts-aura-beauty.jpg" width="736" height="1104" loading="lazy"
+             alt="Aura Beauty template collection">
+        <img src="../images/pinterest-predicts/pinterest-predicts-dolled-up.jpg" width="736" height="1104" loading="lazy"
+             alt="Dolled Up template collection">
+        <img src="../images/pinterest-predicts/pinterest-predicts-primary-play.jpg" width="736" height="1104" loading="lazy"
+             alt="Primary Play template collection">
+      </div>
+
+      <!-- Row 3: Rococo Revival cover -->
+      <div class="row">
+        <img src="../images/pinterest-predicts/pinterest-predicts-rococo-revival-thumbnail.webp" width="2048" height="1536" loading="lazy"
+             alt="Rococo Revival template collection with ornate invitations and a menu">
+      </div>
+
+      <!-- Row 4: one image, one video (swipe on phones) -->
+      <div class="row swipe">
+        <img src="../images/pinterest-predicts/pinterest-predicts-wedding-pinterest-pin.webp" width="1000" height="1500" loading="lazy"
+             alt="Pink Pinterest Pin template titled 3 Tips for an Epic 30 and Flirty Party">
+        <video autoplay muted loop playsinline width="560" height="840"
+               poster="../images/pinterest-predicts/pinterest-predicts-instagram-story-web.jpg"
+               src="../images/pinterest-predicts/pinterest-predicts-instagram-story-web.mp4"
+               aria-label="Wedding Instagram story template"></video>
+      </div>
+
+      <!-- Row 5: photobook video -->
+      <div class="row">
+        <video autoplay muted loop playsinline width="2400" height="1600"
+               poster="../images/pinterest-predicts/pinterest-predicts-wedding-photobook.webp"
+               src="../images/pinterest-predicts/pinterest-predicts-wedding-photobook.mp4"
+               aria-label="Wedding photobook template with ornate pink borders"></video>
+      </div>
+
+      <!-- Row 6: one image, one video -->
+      <div class="row">
+        <img src="../images/pinterest-predicts/pinterest-predicts-wedding-place-cards.webp" width="2400" height="2400" loading="lazy"
+             alt="Two wedding place cards with blue floral decoration">
+        <video autoplay muted loop playsinline width="1080" height="1080"
+               poster="../images/pinterest-predicts/pinterest-predicts-wedding-instagram-post.jpg"
+               src="../images/pinterest-predicts/pinterest-predicts-wedding-instagram-post.mp4"
+               aria-label="Wedding Instagram post template"></video>
+      </div>
+
+    </main>
+
+    <!-- FOOTER: the line at the bottom of the page -->
+    <footer>
+      <p>James Yap © 2026</p>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,797 @@
+/* ==========================================================
+   1. DESIGN TOKENS
+   Like Figma variables: name a value once, use it anywhere.
+   ":root" means "the whole page".
+   ========================================================== */
+:root {
+  /* Colours */
+  --color-background: #FFFFFF;
+  --color-text: #111111;
+  --color-text-muted: #6B6B6B;
+  --color-border: #CBCCC3; /* line under the current tab, button outline */
+  --color-surface: #F5F5F5; /* grey information boxes */
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-4xl: 96px;
+
+  /* Rounded corners */
+  --radius-small: 5px;
+
+  /* Fonts. The browser tries each name from left to right and
+     uses the first one it can find. The last one is a catch-all. */
+  /* Both fonts come from your Adobe Fonts web project, linked in
+     each page's <head>. The first name in each list is what the
+     project calls the font. The second is the installed copy on your
+     computer. The rest are backups if the project fails to load. */
+  --font-body: "arial-nova", "Arial Nova", Arial, sans-serif;
+  --font-logo: "plantin", "Plantin MT Pro", Georgia, serif; /* your name and case study titles */
+}
+
+/* ==========================================================
+   12-COLUMN GRID
+   The same as the 12-column layout grid in Figma. Add
+   class="grid-12" to a box, then place each item inside it with
+   grid-column: start column / span how-many-columns.
+   ========================================================== */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr); /* 12 equal columns */
+  column-gap: var(--space-lg);            /* 24px gutters */
+}
+
+/* ==========================================================
+   2. RESET
+   Browsers add their own spacing. This clears it, so the only
+   spacing on the page is spacing we chose.
+   "*" means "every element".
+   ========================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* widths include padding, as in Figma */
+}
+
+/* ==========================================================
+   3. WHOLE PAGE
+   Most elements inside body inherit (copy) its text styles.
+   ========================================================== */
+body {
+  padding: 0 var(--space-lg) var(--space-xl); /* top 0, sides 24px, bottom 32px */
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 19px;
+}
+
+/* ==========================================================
+   4. TEXT STYLES
+   ========================================================== */
+
+/* Everything in the header is grey unless a rule below changes it */
+header {
+  color: var(--color-text-muted);
+}
+
+/* Your name. Figma style: Logotype */
+.logo {
+  justify-self: start; /* only the name is clickable, not the whole column */
+  font-family: var(--font-logo);
+  font-size: 30px;
+  font-weight: 300; /* 300 = Light */
+  line-height: 35px;
+}
+
+/* Your name is a link. This stops it turning blue and underlined.
+   On the home page the link is inside .logo. On other pages the
+   link is .logo itself. The comma covers both. */
+.logo a,
+a.logo {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Project titles. Figma style: Heading/Small/Desktop */
+h2 {
+  font-size: 20px;
+  font-weight: 400; /* browsers make headings bold, so set Regular */
+  line-height: 24px;
+}
+
+/* Buttons don't inherit text styles, so we tell this one to.
+   We also remove the browser's grey box. */
+button {
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer; /* shows the hand when you hover */
+}
+
+/* Tabs. Figma style: Label/Caps */
+nav a {
+  color: inherit;
+  text-decoration: none; /* removes the link underline */
+  text-transform: uppercase;
+}
+
+/* The tab for the section we're in is black, not grey */
+nav a[aria-current] {
+  color: var(--color-text);
+}
+
+/* Copyright line */
+footer {
+  text-transform: uppercase;
+}
+
+/* ==========================================================
+   5. HEADER LAYOUT
+   Grid is like a Figma layout grid: we set the columns and
+   each item drops into the next free one.
+   ========================================================== */
+header {
+  display: grid;
+  /* The same 12 columns as .grid-12. Set here rather than with the
+     class, so the header on every page updates without editing it. */
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--space-lg);
+  align-items: start;
+
+  /* The header reaches the screen edges, and its padding brings the
+     content back in line with the rest of the page */
+  margin: 0 calc(-1 * var(--space-lg));
+  padding: var(--space-lg);
+
+  /* Keeps the header at the top of the screen while you scroll */
+  position: sticky;
+  top: 0;
+  z-index: 1; /* sits in front of the work grid */
+  background-color: var(--color-background);
+
+  /* On small screens the open info panel can be taller than the
+     screen. This lets you scroll inside the header to reach it all. */
+  max-height: 100vh;  /* for older browsers */
+  max-height: 100dvh; /* 100% of the visible screen height */
+  overflow-y: auto;
+}
+
+/* Name: columns 1 to 4 */
+.logo {
+  grid-column: 1 / span 4;
+}
+
+/* Tagline: columns 5 to 8. ">" means "directly inside", so this
+   skips the paragraphs in the info panel. Column 9 stays empty. */
+header > p {
+  grid-column: 5 / span 4;
+}
+
+/* Info / Close: columns 10 to 12, pushed to the right edge */
+header > button {
+  grid-column: 10 / span 3;
+  justify-self: end; /* right-align, and only as wide as its text */
+}
+
+/* Tabs: on their own row below, side by side */
+nav {
+  grid-column: 1 / -1; /* stretch from the first column to the last */
+  display: flex;       /* flex = auto layout */
+  margin-top: var(--space-2xl);
+}
+
+nav a {
+  padding: var(--space-sm) 12px;
+  border-bottom: 1px solid transparent; /* invisible until needed */
+}
+
+nav a[aria-current] {
+  border-bottom-color: var(--color-border);
+}
+
+/* :hover = while the mouse is over it */
+.logo a:hover,
+a.logo:hover,
+button:hover,
+nav a:hover {
+  color: var(--color-text);
+}
+
+nav a:hover {
+  border-bottom-color: var(--color-text);
+}
+
+/* ----------------------------------------------------------
+   Info panel
+   Closed, its one grid row is 0fr (no height). Open, the row is
+   1fr (as tall as the text). "transition" animates in between.
+   ---------------------------------------------------------- */
+.info-panel {
+  grid-column: 1 / -1; /* stretch across the whole header */
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden; /* so the Tab key skips the hidden links */
+  transition: grid-template-rows 0.3s ease-out,
+              margin-top 0.3s ease-out,
+              visibility 0.3s;
+}
+
+/* "+" means "the element right after". So: when the button says
+   it's expanded, open the panel that follows it. */
+button[aria-expanded="true"] + .info-panel {
+  grid-template-rows: 1fr;
+  margin-top: var(--space-2xl);
+  visibility: visible;
+}
+
+/* About, Work and Contact: the same 12 columns as the header */
+.info-columns {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--space-lg);
+  align-items: start;
+  min-height: 0;    /* allows it to shrink to nothing */
+  overflow: hidden; /* hides the text while closed */
+  color: var(--color-text);
+}
+
+/* Lined up under the name, the tagline and the Info button.
+   :nth-child(2) means "the second one". */
+.info-columns > section:nth-child(1) { grid-column: 1 / span 4; }  /* About */
+.info-columns > section:nth-child(2) { grid-column: 5 / span 4; }  /* Work */
+.info-columns > section:nth-child(3) { grid-column: 10 / span 3; } /* Contact */
+
+/* Grey labels: About, Work, Contact */
+.info-columns h2 {
+  margin-bottom: var(--space-xs);
+  color: var(--color-text-muted);
+  font-size: 16px;
+  line-height: 19px;
+}
+
+/* A one-line space between paragraphs that follow each other */
+.info-columns p + p {
+  margin-top: 19px;
+}
+
+/* Contact links: one per line, only as wide as their text */
+.info-columns a {
+  display: block;
+  width: fit-content;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Skip the animation for visitors who ask their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .info-panel {
+    transition: none;
+  }
+}
+
+/* ==========================================================
+   6. WORK GRID
+   A horizontal auto layout holding the two columns.
+   ".work-grid > div" means "each div directly inside .work-grid".
+   ========================================================== */
+.work-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg); /* 24px between columns */
+  padding-bottom: var(--space-4xl);
+}
+
+.work-grid > div {
+  flex: 1;      /* like Fill container: both columns share the width */
+  min-width: 0; /* stops large images forcing a column wider */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl); /* 48px between cards */
+}
+
+/* One project card: thumbnail, 12px gap, title.
+   The comma means "both of these": the card, and a link inside it. */
+article,
+article > a {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Stops a linked card's title turning blue and underlined */
+article > a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Thumbnails fill the card's width. "cover" works like Figma's
+   Fill mode: it crops the edges instead of squashing the image. */
+article img,
+article video {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Card shapes: width / height */
+.ratio-4-3  { aspect-ratio: 4 / 3; }
+.ratio-2-1  { aspect-ratio: 2 / 1; }
+.ratio-16-9 { aspect-ratio: 16 / 9; }
+
+/* Illustration cards. They sit in the same .work-grid, with three
+   columns instead of two. Each card's shape is set in the HTML. */
+.card,
+.card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Clicking the title or description also opens the artwork
+   (see lightbox.js), so show the pointing hand there too */
+.card figcaption {
+  cursor: pointer;
+}
+
+/* Same text style as project titles (h2) */
+.card-title,
+.card-description {
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.card-description {
+  color: var(--color-text-muted);
+}
+
+.card-description a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.card-description a:hover {
+  color: var(--color-text);
+}
+
+/* ==========================================================
+   7. CASE STUDY
+   Used by every page in the "work" folder. A vertical stack:
+   title, intro, then rows of images, all 24px apart.
+   ========================================================== */
+.case-study {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-4xl);
+}
+
+/* Page title. Figma style: Heading/Large/Desktop */
+.case-study h1 {
+  font-family: var(--font-logo);
+  font-size: 48px;
+  font-weight: 300;     /* 300 = Light */
+  line-height: normal;  /* the font's own line spacing */
+}
+
+/* Intro: one row of the 12-column grid (the HTML adds "grid-12").
+   Title, summary, empty column 9, then the grey boxes. */
+.intro {
+  align-items: start; /* each column sits at the top */
+}
+
+.intro h1 {
+  grid-column: 1 / span 4; /* start at column 1, 4 columns wide */
+}
+
+/* Grey boxes on the right */
+.details {
+  grid-column: 10 / span 3; /* start at column 10, 3 columns wide */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.details div {
+  padding: 12px;
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface);
+}
+
+.details .label {
+  margin-bottom: var(--space-xs);
+}
+
+.details .label,
+.details .roles {
+  color: var(--color-text-muted);
+}
+
+/* Summary text and button, in the middle. The Apple Podcasts
+   block uses this too, so it lines up with the intro. */
+.summary {
+  grid-column: 5 / span 4; /* start at column 5, 4 columns wide */
+}
+
+/* Case study paragraphs: bigger and airier */
+.summary p {
+  font-size: 16px;
+  line-height: 24px; /* 1.5x the text size */
+
+  /* Longest line allowed. 1ch = the width of a "0". Most letters are
+     narrower, so 75ch fits about 90 characters. */
+  max-width: 75ch;
+}
+
+.summary p + p {
+  margin-top: 24px; /* one empty line between paragraphs */
+}
+
+/* Outlined button. It's a link, because it goes to another page. */
+.button {
+  display: inline-block;
+  margin-top: var(--space-lg);
+  padding: var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--color-text);
+}
+
+/* A gallery row. Put 1, 2 or 3 images or videos inside, and they
+   share the width equally. */
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.row img,
+.row video {
+  display: block;
+  flex: 1;      /* equal widths */
+  width: 100%;
+  min-width: 0;
+  height: auto; /* keeps each file's own shape */
+}
+
+/* A Vimeo player in a row. It has no shape of its own, so we set one:
+   16 / 9 is a standard widescreen video. */
+.row iframe {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+/* ==========================================================
+   8. FOOTER LAYOUT
+   ========================================================== */
+footer {
+  text-align: center;
+}
+
+/* ==========================================================
+   9. LIGHTBOX
+   The full-screen artwork viewer on the Illustration page.
+   lightbox.js opens and closes it.
+   ========================================================== */
+.lightbox {
+  /* Measurements used below. The mobile section changes them. */
+  --margin: 24px;     /* screen edge to the X */
+  --icon: 32px;       /* size of the X */
+  --image-y: 72px;    /* above and below the image: 24 + 32 + 16 */
+  --image-x: 72px;    /* left and right of the image: 24 + 48 */
+
+  position: fixed; /* stays put, covering the screen */
+  inset: 0;        /* 0 from the top, right, bottom and left */
+  z-index: 10;     /* in front of the sticky header */
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+/* Stops the page behind from scrolling */
+html.lightbox-open {
+  overflow: hidden;
+}
+
+.lightbox button {
+  position: absolute;
+  margin: 0;
+}
+
+/* All the icons: thin lines, no fill */
+.lightbox svg {
+  display: block;
+  fill: none;
+  stroke: currentColor; /* same as the text colour */
+  stroke-width: 1.5px;
+}
+
+.lightbox path {
+  vector-effect: non-scaling-stroke; /* 1.5px at every icon size */
+}
+
+.lightbox-close {
+  top: var(--margin);
+  right: var(--margin);
+  z-index: 1;
+  width: var(--icon);
+  height: var(--icon);
+}
+
+/* The area that scrolls when an artwork has extra images */
+.lightbox-scroll {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;   /* don't scroll the page behind */
+  scroll-snap-type: y mandatory;  /* always settle on an image */
+  scrollbar-width: none;          /* the arrow hint replaces the scrollbar */
+  touch-action: pan-y pinch-zoom; /* sideways swipes are ours to use */
+}
+
+.lightbox-scroll::-webkit-scrollbar {
+  display: none; /* the same, for older Safari */
+}
+
+/* One image: a block as tall as the screen. The padding keeps the
+   image away from the edges. */
+.lightbox-images img {
+  display: block;
+  width: 100%;
+  height: 100vh;  /* for older browsers */
+  height: 100dvh; /* 100% of the visible screen height */
+  padding: var(--image-y) var(--image-x);
+  object-fit: contain; /* show all of it, never crop */
+  scroll-snap-align: center;
+  scroll-snap-stop: always; /* one image per swipe */
+
+  /* The small thumbnail shows here while the large image loads */
+  background: center / contain no-repeat content-box;
+}
+
+.lightbox-images img + img {
+  margin-top: var(--space-4xl); /* 96px between images */
+}
+
+/* Holds the two click areas. It has no height, and "sticky" keeps it
+   at the top while the images scroll past. */
+.lightbox-sides {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 0;
+}
+
+/* Each click area covers a quarter of the width */
+.lightbox-previous,
+.lightbox-next {
+  top: var(--image-y);
+  width: calc((100% - 2 * var(--margin)) / 4);
+  height: calc(100vh - 2 * var(--image-y));
+  height: calc(100dvh - 2 * var(--image-y));
+}
+
+.lightbox-previous { left: var(--margin); }
+.lightbox-next     { right: var(--margin); }
+
+/* The arrows: invisible until the mouse is over the click area */
+.lightbox-sides svg {
+  position: absolute;
+  top: calc(50% - 24px); /* the middle, minus half its own height */
+  width: 16px;
+  height: 48px;
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+/* 8px in from the margin lines the arrow up with the middle of the X */
+.lightbox-previous svg { left: 8px; }
+.lightbox-next svg     { right: 8px; }
+
+/* "hover: hover" = only on devices with a mouse or trackpad */
+@media (hover: hover) {
+  .lightbox-sides button:hover svg {
+    opacity: 1;
+  }
+}
+
+/* Also show the arrow when someone reaches it with the Tab key */
+.lightbox-sides button:focus-visible svg {
+  opacity: 1;
+}
+
+/* Scroll hint, in the middle of the space under the image */
+.lightbox-hint {
+  bottom: var(--margin);
+  left: calc(50% - 24px);
+  width: 48px; /* wider than the icon, so it's easier to tap */
+  height: var(--icon);
+  transition: opacity 200ms ease-out, visibility 200ms;
+}
+
+.lightbox-hint svg {
+  width: 32px;
+  height: 16px;
+  margin: 0 auto;
+}
+
+.lightbox-hint.is-hidden {
+  opacity: 0;
+  visibility: hidden; /* so it can't be clicked or tabbed to */
+}
+
+/* A temporary copy of an image, used only while it moves or fades */
+.lightbox-copy {
+  position: fixed;
+  z-index: 11;
+  object-fit: cover;
+  pointer-events: none; /* clicks pass through it */
+}
+
+/* ==========================================================
+   10. MOBILE
+   These rules only apply on screens narrower than 768px, and
+   replace the matching rules above.
+   ========================================================== */
+@media (max-width: 767px) {
+  body {
+    padding: 0 20px 20px;
+  }
+
+  h2 {
+    font-size: 18px; /* Figma style: Heading/Small/Mobile */
+    line-height: 22px;
+  }
+
+  .card-title,
+  .card-description {
+    font-size: 18px;
+    line-height: 22px;
+  }
+
+  /* Header: everything stacks in 1 column */
+  header {
+    grid-template-columns: 1fr;
+    margin: 0 -20px;
+    padding: 20px 20px var(--space-lg);
+  }
+
+  /* The Mobile frame has no intro text. ">" means "directly inside",
+     so this doesn't hide the paragraphs in the info panel. */
+  header > p {
+    display: none;
+  }
+
+  /* One column now, so undo the desktop column positions.
+     "auto" = just take the next free place. */
+  .logo,
+  header > button {
+    grid-column: auto;
+  }
+
+  header > button {
+    justify-self: start; /* back to the left, as in the Mobile frame */
+    margin-top: var(--space-lg);
+  }
+
+  nav {
+    margin-top: var(--space-xl);
+  }
+
+  /* Info panel: the three sections stack, 24px apart */
+  button[aria-expanded="true"] + .info-panel {
+    margin-top: var(--space-xl);
+  }
+
+  .info-columns {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-lg);
+  }
+
+  .info-columns > section:nth-child(n) {
+    grid-column: auto;
+  }
+
+  /* The Mobile frame has no "About" label */
+  .info-about h2 {
+    display: none;
+  }
+
+  /* Work grid: "contents" ignores the two column boxes, so all
+     four cards sit directly in the grid as one stack */
+  .work-grid {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+  }
+
+  .work-grid > div {
+    display: contents;
+  }
+
+  /* Order from the Mobile frame: Link in Bio, Disney, Apple,
+     Pinterest. Higher numbers go later; the default is 0, so only
+     the second card in each column needs moving down. */
+  .work-grid > div > article:last-child {
+    order: 1;
+  }
+
+  /* Case study: the intro and the gallery rows stack. The intro goes
+     in the order of the HTML: title, summary, then the grey boxes. */
+  .case-study {
+    padding-bottom: var(--space-xl);
+  }
+
+  .case-study h1 {
+    font-size: 28px; /* Figma style: Heading/Large/Mobile */
+    line-height: 34px;
+  }
+
+  .intro,
+  .row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-lg);
+  }
+
+  .row img,
+  .row video,
+  .row iframe {
+    flex: none; /* full width, natural height */
+  }
+
+  /* Swipe row: add "swipe" to a row's class and, on phones only, its
+     images sit side by side and you swipe sideways to see them */
+  .row.swipe {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-md);
+    overflow-x: auto;              /* scroll sideways */
+    scroll-snap-type: x proximity; /* settle neatly on an image */
+  }
+
+  .row.swipe img,
+  .row.swipe video {
+    width: 260px;
+    scroll-snap-align: start; /* line up with the left edge */
+  }
+
+  /* Lightbox: smaller margins, and the image uses the full width */
+  .lightbox {
+    --margin: 20px;
+    --icon: 28px;
+    --image-y: 64px; /* 20 + 28 + 16 */
+    --image-x: 20px;
+  }
+
+  /* No arrows on phones */
+  .lightbox-sides svg {
+    display: none;
+  }
+}

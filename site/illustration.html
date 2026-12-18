@@ -1,0 +1,246 @@
+<!-- Tells the browser this is a modern HTML page -->
+<!DOCTYPE html>
+<html lang="en">
+
+  <!-- HEAD: information about the page. Visitors don't see this part. -->
+  <head>
+    <!-- Lets the page show every kind of character, such as © -->
+    <meta charset="UTF-8">
+    <!-- Makes the page fit the width of phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- The text shown on the browser tab -->
+    <title>Illustration – James Yap</title>
+
+    <!-- Loads your fonts from your Adobe Fonts web project:
+         Arial Nova Regular and Plantin MT Pro Light -->
+    <link rel="stylesheet" href="https://use.typekit.net/ken6zbk.css">
+    <!-- Connects our own styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Connects our JavaScript, which makes the Info button work.
+         defer = wait until the page has been read before running it -->
+    <script src="script.js" defer></script>
+    <!-- Opens artworks full screen. Only this page needs it. -->
+    <script src="lightbox.js" defer></script>
+  </head>
+
+  <!-- BODY: everything visitors see -->
+  <body>
+
+    <!-- HEADER: your name, intro, Info button and page tabs -->
+    <header>
+      <!-- h1 is the page's main heading. Use only one per page. -->
+      <!-- The link inside it goes to the home page. -->
+      <h1 class="logo"><a href="index.html">James Yap</a></h1>
+
+      <!-- p is a paragraph. br starts a new line. -->
+      <p>
+        Visual designer and artist<br>
+        Open to full-time and freelance work
+      </p>
+
+      <!-- Opens and closes the info panel (see script.js).
+           aria-expanded = is the panel open? Starts as "false".
+           aria-controls = the id of the thing this button opens -->
+      <button type="button" aria-expanded="false" aria-controls="info-panel">Info</button>
+
+      <!-- INFO PANEL: hidden until the Info button is clicked -->
+      <div class="info-panel" id="info-panel">
+        <!-- This inner box holds the three columns -->
+        <div class="info-columns">
+
+          <section class="info-about">
+            <h2>About</h2>
+            <p>Visual designer and artist from Quezon City, Philippines. My creative work spans graphic design and illustration across print, digital, social, web, and 3D. Previously at Canva, I worked with clients such as Disney, Apple, Pinterest, Hasbro, and Urban Outfitters.</p>
+            <p>I have experience bringing together strategy and art direction while organizing workflows across cross-functional teams. My personal illustration practice explores identity, relationships, and culture through mundane but intimate everyday moments.</p>
+          </section>
+
+          <section>
+            <h2>Work</h2>
+            <p>Canva<br>2021 - 2026</p>
+            <p>Cocomilk Studio<br>2020</p>
+            <p>And A Half Design Studio<br>2019</p>
+          </section>
+
+          <section>
+            <h2>Contact</h2>
+            <!-- mailto: opens the visitor's email app.
+                 target="_blank" opens the link in a new tab. -->
+            <a href="mailto:vellumed@gmail.com">vellumed@gmail.com</a>
+            <a href="https://www.instagram.com/jameshyap" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.linkedin.com/in/james-yap-5ab974212/" target="_blank" rel="noopener">Linkedin</a>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- nav holds the links for moving around the site -->
+      <nav>
+        <!-- aria-current tells screen readers which page we're on -->
+        <a href="index.html">Design</a>
+        <a href="illustration.html" aria-current="page">Illustration</a>
+      </nav>
+    </header>
+
+    <!-- MAIN: the artworks. Each figure is one card.
+         style="order: N" = the card's place on phones, and in the
+         full-screen viewer.
+         The link goes to the large image. lightbox.js opens it on this
+         page instead, but the link still works without JavaScript.
+         data-extra = more images to show below the first one. For
+         several, put a comma between them.
+         loading="lazy" = wait to load until the visitor scrolls near. -->
+    <main class="work-grid">
+
+      <!-- Column 1 -->
+      <div class="col">
+        <figure class="card" style="order: 1">
+          <a class="lightbox-link" href="images/illustration/sutherland.webp">
+            <img src="images/illustration/sutherland.jpg"
+                 alt="Sutherland, three people waiting apart on a train platform at sunset"
+                 style="aspect-ratio: 4 / 5">
+          </a>
+          <figcaption>
+            <p class="card-title">Sutherland</p>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="order: 4">
+          <a class="lightbox-link" href="images/illustration/eleventh-line-1.webp"
+             data-extra="images/illustration/eleventh-line-2.webp">
+            <img src="images/illustration/eleventh-line.jpg" loading="lazy"
+                 alt="Eleventh Line, two men looking at each other inside a blue metro carriage in winter"
+                 style="aspect-ratio: 16 / 9">
+          </a>
+          <figcaption>
+            <p class="card-title">Eleventh Line</p>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="order: 7">
+          <a class="lightbox-link" href="images/illustration/the-kingmaker.webp">
+            <img src="images/illustration/the-kingmaker.jpg" loading="lazy"
+                 alt="The Kingmaker, film poster of a woman in a pink gown seated between a lioness and a white tiger"
+                 style="aspect-ratio: 2 / 3">
+          </a>
+          <figcaption>
+            <p class="card-title">The Kingmaker</p>
+            <p class="card-description"><a href="https://x.com/filmposterzine" target="_blank" rel="noopener">Cinematographics</a>, a film poster zine</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="col">
+        <figure class="card" style="order: 2">
+          <a class="lightbox-link" href="images/illustration/valentines-1.webp"
+             data-extra="images/illustration/valentines-2.webp">
+            <img src="images/illustration/valentines.jpg"
+                 alt="Valentines, two women posting a letter together outside a small Japanese post office"
+                 style="aspect-ratio: 4 / 5">
+          </a>
+          <figcaption>
+            <p class="card-title">Valentines</p>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="order: 5">
+          <a class="lightbox-link" href="images/illustration/i-lost-a-friend.webp">
+            <img src="images/illustration/i-lost-a-friend.jpg" loading="lazy"
+                 alt="I Lost a Friend, a woman on a swing seen from behind, between two figures in shadow"
+                 style="aspect-ratio: 3 / 2">
+          </a>
+          <figcaption>
+            <p class="card-title">I Lost a Friend</p>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="order: 8">
+          <a class="lightbox-link" href="images/illustration/pua-tiong-chiu.webp">
+            <img src="images/illustration/pua-tiong-chiu.jpg" loading="lazy"
+                 alt="Pua Tiong Chiu, six dice in a bowl, surrounded by tiny people, mooncakes and hopia"
+                 style="aspect-ratio: 4 / 5">
+          </a>
+          <figcaption>
+            <p class="card-title">Pua Tiong Chiu</p>
+            <p class="card-description"><a href="https://www.indiegogo.com/en/projects/thelegaciesteam/celebration-an-asian-pacific-anthology" target="_blank" rel="noopener">Celebration</a>, an anthology zine by the Legacies Team, a non-profit elevating voices of Asian and Pacific creators</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="col">
+        <figure class="card" style="order: 3">
+          <a class="lightbox-link" href="images/illustration/slow-hour.webp">
+            <img src="images/illustration/slow-hour.jpg"
+                 alt="Slow Hour, a cook and a customer talking at the counter of a warmly lit dumpling shop"
+                 style="aspect-ratio: 4 / 5">
+          </a>
+          <figcaption>
+            <p class="card-title">Slow Hour</p>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="order: 6">
+          <a class="lightbox-link" href="images/illustration/pocofino.webp">
+            <img src="images/illustration/pocofino.jpg" loading="lazy"
+                 alt="Pocofino, a seaside town where one building is a giant coffee pot, framed by coffee branches"
+                 style="aspect-ratio: 4 / 5">
+          </a>
+          <figcaption>
+            <p class="card-title">Pocofino</p>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="order: 9">
+          <a class="lightbox-link" href="images/illustration/tapsilogan.webp">
+            <img src="images/illustration/tapsilogan.jpg" loading="lazy"
+                 alt="Tapsilogan, two women cooking garlic rice, eggs and beef at a Filipino eatery"
+                 style="aspect-ratio: 11 / 17">
+          </a>
+          <figcaption>
+            <p class="card-title">Tapsilogan</p>
+            <p class="card-description"><a href="https://www.indiegogo.com/en/projects/farrahsu/family-style-zine-an-aapi-food-anthology" target="_blank" rel="noopener">Family Style Zine</a>, a publication about the histories behind AAPI foods</p>
+          </figcaption>
+        </figure>
+      </div>
+
+    </main>
+
+    <!-- FOOTER: the line at the bottom of the page -->
+    <footer>
+      <p>James Yap © 2026</p>
+    </footer>
+
+    <!-- LIGHTBOX: the full-screen artwork viewer. It stays hidden until
+         lightbox.js opens it and puts the images inside.
+         svg = an icon drawn with code. "M5 5L27 27" means: start at the
+         point 5,5 and draw a line to 27,27. -->
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Artwork" hidden>
+
+      <button type="button" class="lightbox-close" aria-label="Close">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5L27 27M27 5L5 27"/></svg>
+      </button>
+
+      <div class="lightbox-scroll">
+        <div class="lightbox-track">
+          <!-- The click areas on the left and right -->
+          <div class="lightbox-sides">
+            <button type="button" class="lightbox-previous" aria-label="Previous artwork">
+              <svg viewBox="0 0 16 48" aria-hidden="true"><path d="M15 10L1 24L15 38"/></svg>
+            </button>
+            <button type="button" class="lightbox-next" aria-label="Next artwork">
+              <svg viewBox="0 0 16 48" aria-hidden="true"><path d="M1 10L15 24L1 38"/></svg>
+            </button>
+          </div>
+          <!-- lightbox.js puts the images in here -->
+          <div class="lightbox-images"></div>
+        </div>
+      </div>
+
+      <button type="button" class="lightbox-hint" aria-label="Next image">
+        <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M2 1L16 15L30 1"/></svg>
+      </button>
+    </div>
+
+  </body>
+</html>

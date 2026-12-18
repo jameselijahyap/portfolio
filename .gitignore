@@ -1,0 +1,4 @@
+# Files Git should never track
+
+# Mac Finder settings, made automatically in every folder you open
+.DS_Store

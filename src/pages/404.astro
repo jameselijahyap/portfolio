@@ -1,0 +1,20 @@
+---
+// PAGE NOT FOUND: shown when someone opens an address that doesn't exist.
+// Cloudflare looks for this page by name, so keep the file called 404.astro.
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<!-- No currentTab, because this page isn't part of Design or Illustration.
+     isCaseStudy makes "Page not found" the main heading, not your name.
+     The classes below reuse the case study text styles. -->
+<BaseLayout title="Page not found – James Yap" isCaseStudy>
+  <main class="case-study">
+    <section class="intro grid-12">
+      <h1>Page not found</h1>
+      <div class="summary">
+        <p>This page doesn’t exist, or it may have moved.</p>
+        <a class="button" href="/">View my work</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,15 +1,15 @@
 {
+  // CLOUDFLARE SETTINGS: how Cloudflare publishes the site.
   "name": "portfolio",
   "compatibility_date": "2026-12-18",
-  "assets": {
-    "directory": "./site"
-  }
-}
-{
-  "name": "portfolio",
-  "compatibility_date": "2026-12-18",
+
+  // Gives the site a free address ending in workers.dev
   "workers_dev": true,
+
   "assets": {
-    "directory": "./site"
+    // Publish the finished site that "npm run build" makes
+    "directory": "./dist",
+    // For a wrong address, show 404.html (made from src/pages/404.astro)
+    "not_found_handling": "404-page"
   }
 }

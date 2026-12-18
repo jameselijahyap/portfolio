@@ -16,7 +16,7 @@ import '../styles/style.css';
 // "?" means the setting is optional.
 interface Props {
   title: string;                          // the text on the browser tab
-  currentTab: 'Design' | 'Illustration';  // which tab to highlight
+  currentTab?: 'Design' | 'Illustration'; // which tab to highlight, if any
   isCaseStudy?: boolean;                  // add this on case study pages
 }
 

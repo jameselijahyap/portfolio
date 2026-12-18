@@ -4,7 +4,7 @@
 
 // The settings passed in by BaseLayout.astro
 interface Props {
-  currentTab: 'Design' | 'Illustration';
+  currentTab?: 'Design' | 'Illustration';
   isCaseStudy?: boolean;
 }
 const { currentTab, isCaseStudy = false } = Astro.props;

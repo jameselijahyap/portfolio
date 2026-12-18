@@ -2,6 +2,13 @@
 // HOME: DESIGN. Web address: /
 // The header, footer and <head> come from BaseLayout.astro.
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Astro's image component, and how wide images appear on the page
+import { Image } from 'astro:assets';
+import { half } from '../image-sizes.js';
+
+// The images on this page. Each one gets a short name to use below.
+import disneyHero from '../assets/work/disney-brand-partnerships/disney-hero.jpg';
 ---
 
 <BaseLayout title="James Yap – Visual designer and artist" currentTab="Design">
@@ -20,8 +27,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                aria-label = a description for screen readers
                class = the card shape, set in src/styles/style.css section 6 -->
           <video class="ratio-4-3" autoplay muted loop playsinline
-                 poster="/images/link-in-bio/link-in-bio-cover.jpg"
-                 src="/images/link-in-bio/link-in-bio-cover.mp4"
+                 poster="/videos/link-in-bio/link-in-bio-cover.jpg"
+                 src="/videos/link-in-bio/link-in-bio-cover.mp4"
                  aria-label="Scrolling wall of Link in Bio templates"></video>
           <h2>Link in Bio</h2>
         </a>
@@ -30,8 +37,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <article>
         <a href="/work/apple-music-podcasts">
           <video class="ratio-2-1" autoplay muted loop playsinline
-                 poster="/images/apple/apple-music-cover.jpg"
-                 src="/images/apple/apple-music-cover.mp4"
+                 poster="/videos/apple-music-podcasts/apple-music-cover.jpg"
+                 src="/videos/apple-music-podcasts/apple-music-cover.mp4"
                  aria-label="Canva and Apple Music promotional video"></video>
           <h2>Canva x Apple Music &amp; Apple Podcasts</h2>
         </a>
@@ -42,9 +49,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div>
       <article>
         <a href="/work/disney-brand-partnerships">
-          <!-- img shows a picture. alt describes it for screen readers. -->
-          <img class="ratio-16-9" src="/images/disney/disney-hero.jpg"
-               alt="Person browsing Disney templates in Canva on a laptop">
+          <!-- Image shows a picture, in the best size for the screen.
+               alt describes it for screen readers.
+               sizes = how wide it appears (see src/image-sizes.js).
+               priority = load it straight away. -->
+          <Image class="ratio-16-9" src={disneyHero} sizes={half} priority
+                 alt="Person browsing Disney templates in Canva on a laptop" />
           <h2>Disney Brand Partnerships</h2>
         </a>
       </article>
@@ -52,8 +62,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <article>
         <a href="/work/pinterest-predicts">
           <video class="ratio-16-9" autoplay muted loop playsinline
-                 poster="/images/pinterest-predicts/pinterest-predicts-hero.webp"
-                 src="/images/pinterest-predicts/pinterest-predicts-hero.mp4"
+                 poster="/videos/pinterest-predicts/pinterest-predicts-hero.webp"
+                 src="/videos/pinterest-predicts/pinterest-predicts-hero.mp4"
                  aria-label="Pinterest Predicts 2025 logo surrounded by Canva templates"></video>
           <h2>Pinterest Predicts</h2>
         </a>

@@ -317,6 +317,7 @@ article img,
 article video {
   display: block;
   width: 100%;
+  height: auto; /* lets the card's shape set the height */
   object-fit: cover;
 }
 
@@ -337,6 +338,7 @@ article video {
 .card img {
   display: block;
   width: 100%;
+  height: auto; /* lets the card's shape set the height */
   object-fit: cover;
 }
 

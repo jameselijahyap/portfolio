@@ -3,6 +3,32 @@
 // The header, footer and <head> come from BaseLayout.astro.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Lightbox from '../components/Lightbox.astro';
+
+// Astro's image component, and how wide images appear on the page
+import { Image } from 'astro:assets';
+import { third } from '../image-sizes.js';
+
+// The images on this page. Each one gets a short name to use below.
+import sutherlandLarge from '../assets/work/illustration/sutherland.webp';
+import eleventhLine1Large from '../assets/work/illustration/eleventh-line-1.webp';
+import theKingmakerLarge from '../assets/work/illustration/the-kingmaker.webp';
+import valentines1Large from '../assets/work/illustration/valentines-1.webp';
+import iLostAFriendLarge from '../assets/work/illustration/i-lost-a-friend.webp';
+import puaTiongChiuLarge from '../assets/work/illustration/pua-tiong-chiu.webp';
+import slowHourLarge from '../assets/work/illustration/slow-hour.webp';
+import pocofinoLarge from '../assets/work/illustration/pocofino.webp';
+import tapsiloganLarge from '../assets/work/illustration/tapsilogan.webp';
+import eleventhLine2Large from '../assets/work/illustration/eleventh-line-2.webp';
+import valentines2Large from '../assets/work/illustration/valentines-2.webp';
+import sutherland from '../assets/work/illustration/sutherland.jpg';
+import eleventhLine from '../assets/work/illustration/eleventh-line.jpg';
+import theKingmaker from '../assets/work/illustration/the-kingmaker.jpg';
+import valentines from '../assets/work/illustration/valentines.jpg';
+import iLostAFriend from '../assets/work/illustration/i-lost-a-friend.jpg';
+import puaTiongChiu from '../assets/work/illustration/pua-tiong-chiu.jpg';
+import slowHour from '../assets/work/illustration/slow-hour.jpg';
+import pocofino from '../assets/work/illustration/pocofino.jpg';
+import tapsilogan from '../assets/work/illustration/tapsilogan.jpg';
 ---
 
 <BaseLayout title="Illustration – James Yap" currentTab="Illustration">
@@ -14,16 +40,20 @@ import Lightbox from '../components/Lightbox.astro';
        page instead, but the link still works without JavaScript.
        data-extra = more images to show below the first one. For
        several, put a comma between them.
-       loading="lazy" = wait to load until the visitor scrolls near. -->
+       Image is Astro's version of img. It makes several sizes of each
+       picture, and waits to load it until the visitor scrolls near.
+       sizes = how wide it appears (see src/image-sizes.js).
+       priority = load straight away, for pictures at the top of the page.
+       quality = 1 to 100. 90 keeps the painted texture in the artworks. -->
   <main class="work-grid">
 
     <!-- Column 1 -->
     <div class="col">
       <figure class="card" style="order: 1">
-        <a class="lightbox-link" href="/images/illustration/sutherland.webp">
-          <img src="/images/illustration/sutherland.jpg"
-               alt="Sutherland, three people waiting apart on a train platform at sunset"
-               style="aspect-ratio: 4 / 5">
+        <a class="lightbox-link" href={sutherlandLarge.src}>
+          <Image src={sutherland} sizes={third} quality={90} priority
+                 alt="Sutherland, three people waiting apart on a train platform at sunset"
+                 style="aspect-ratio: 4 / 5" />
         </a>
         <figcaption>
           <p class="card-title">Sutherland</p>
@@ -31,11 +61,11 @@ import Lightbox from '../components/Lightbox.astro';
       </figure>
 
       <figure class="card" style="order: 4">
-        <a class="lightbox-link" href="/images/illustration/eleventh-line-1.webp"
-           data-extra="/images/illustration/eleventh-line-2.webp">
-          <img src="/images/illustration/eleventh-line.jpg" loading="lazy"
-               alt="Eleventh Line, two men looking at each other inside a blue metro carriage in winter"
-               style="aspect-ratio: 16 / 9">
+        <a class="lightbox-link" href={eleventhLine1Large.src}
+           data-extra={eleventhLine2Large.src}>
+          <Image src={eleventhLine} sizes={third} quality={90}
+                 alt="Eleventh Line, two men looking at each other inside a blue metro carriage in winter"
+                 style="aspect-ratio: 16 / 9" />
         </a>
         <figcaption>
           <p class="card-title">Eleventh Line</p>
@@ -43,10 +73,10 @@ import Lightbox from '../components/Lightbox.astro';
       </figure>
 
       <figure class="card" style="order: 7">
-        <a class="lightbox-link" href="/images/illustration/the-kingmaker.webp">
-          <img src="/images/illustration/the-kingmaker.jpg" loading="lazy"
-               alt="The Kingmaker, film poster of a woman in a pink gown seated between a lioness and a white tiger"
-               style="aspect-ratio: 2 / 3">
+        <a class="lightbox-link" href={theKingmakerLarge.src}>
+          <Image src={theKingmaker} sizes={third} quality={90}
+                 alt="The Kingmaker, film poster of a woman in a pink gown seated between a lioness and a white tiger"
+                 style="aspect-ratio: 2 / 3" />
         </a>
         <figcaption>
           <p class="card-title">The Kingmaker</p>
@@ -58,11 +88,11 @@ import Lightbox from '../components/Lightbox.astro';
     <!-- Column 2 -->
     <div class="col">
       <figure class="card" style="order: 2">
-        <a class="lightbox-link" href="/images/illustration/valentines-1.webp"
-           data-extra="/images/illustration/valentines-2.webp">
-          <img src="/images/illustration/valentines.jpg"
-               alt="Valentines, two women posting a letter together outside a small Japanese post office"
-               style="aspect-ratio: 4 / 5">
+        <a class="lightbox-link" href={valentines1Large.src}
+           data-extra={valentines2Large.src}>
+          <Image src={valentines} sizes={third} quality={90} priority
+                 alt="Valentines, two women posting a letter together outside a small Japanese post office"
+                 style="aspect-ratio: 4 / 5" />
         </a>
         <figcaption>
           <p class="card-title">Valentines</p>
@@ -70,10 +100,10 @@ import Lightbox from '../components/Lightbox.astro';
       </figure>
 
       <figure class="card" style="order: 5">
-        <a class="lightbox-link" href="/images/illustration/i-lost-a-friend.webp">
-          <img src="/images/illustration/i-lost-a-friend.jpg" loading="lazy"
-               alt="I Lost a Friend, a woman on a swing seen from behind, between two figures in shadow"
-               style="aspect-ratio: 3 / 2">
+        <a class="lightbox-link" href={iLostAFriendLarge.src}>
+          <Image src={iLostAFriend} sizes={third} quality={90}
+                 alt="I Lost a Friend, a woman on a swing seen from behind, between two figures in shadow"
+                 style="aspect-ratio: 3 / 2" />
         </a>
         <figcaption>
           <p class="card-title">I Lost a Friend</p>
@@ -81,10 +111,10 @@ import Lightbox from '../components/Lightbox.astro';
       </figure>
 
       <figure class="card" style="order: 8">
-        <a class="lightbox-link" href="/images/illustration/pua-tiong-chiu.webp">
-          <img src="/images/illustration/pua-tiong-chiu.jpg" loading="lazy"
-               alt="Pua Tiong Chiu, six dice in a bowl, surrounded by tiny people, mooncakes and hopia"
-               style="aspect-ratio: 4 / 5">
+        <a class="lightbox-link" href={puaTiongChiuLarge.src}>
+          <Image src={puaTiongChiu} sizes={third} quality={90}
+                 alt="Pua Tiong Chiu, six dice in a bowl, surrounded by tiny people, mooncakes and hopia"
+                 style="aspect-ratio: 4 / 5" />
         </a>
         <figcaption>
           <p class="card-title">Pua Tiong Chiu</p>
@@ -96,10 +126,10 @@ import Lightbox from '../components/Lightbox.astro';
     <!-- Column 3 -->
     <div class="col">
       <figure class="card" style="order: 3">
-        <a class="lightbox-link" href="/images/illustration/slow-hour.webp">
-          <img src="/images/illustration/slow-hour.jpg"
-               alt="Slow Hour, a cook and a customer talking at the counter of a warmly lit dumpling shop"
-               style="aspect-ratio: 4 / 5">
+        <a class="lightbox-link" href={slowHourLarge.src}>
+          <Image src={slowHour} sizes={third} quality={90} priority
+                 alt="Slow Hour, a cook and a customer talking at the counter of a warmly lit dumpling shop"
+                 style="aspect-ratio: 4 / 5" />
         </a>
         <figcaption>
           <p class="card-title">Slow Hour</p>
@@ -107,10 +137,10 @@ import Lightbox from '../components/Lightbox.astro';
       </figure>
 
       <figure class="card" style="order: 6">
-        <a class="lightbox-link" href="/images/illustration/pocofino.webp">
-          <img src="/images/illustration/pocofino.jpg" loading="lazy"
-               alt="Pocofino, a seaside town where one building is a giant coffee pot, framed by coffee branches"
-               style="aspect-ratio: 4 / 5">
+        <a class="lightbox-link" href={pocofinoLarge.src}>
+          <Image src={pocofino} sizes={third} quality={90}
+                 alt="Pocofino, a seaside town where one building is a giant coffee pot, framed by coffee branches"
+                 style="aspect-ratio: 4 / 5" />
         </a>
         <figcaption>
           <p class="card-title">Pocofino</p>
@@ -118,10 +148,10 @@ import Lightbox from '../components/Lightbox.astro';
       </figure>
 
       <figure class="card" style="order: 9">
-        <a class="lightbox-link" href="/images/illustration/tapsilogan.webp">
-          <img src="/images/illustration/tapsilogan.jpg" loading="lazy"
-               alt="Tapsilogan, two women cooking garlic rice, eggs and beef at a Filipino eatery"
-               style="aspect-ratio: 11 / 17">
+        <a class="lightbox-link" href={tapsiloganLarge.src}>
+          <Image src={tapsilogan} sizes={third} quality={90}
+                 alt="Tapsilogan, two women cooking garlic rice, eggs and beef at a Filipino eatery"
+                 style="aspect-ratio: 11 / 17" />
         </a>
         <figcaption>
           <p class="card-title">Tapsilogan</p>

@@ -2,6 +2,14 @@
 // CASE STUDY. Web address: /work/link-in-bio
 // The header, footer and <head> come from BaseLayout.astro.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// Astro's image component, and how wide images appear on the page
+import { Image } from 'astro:assets';
+import { full, half } from '../../image-sizes.js';
+
+// The images on this page. Each one gets a short name to use below.
+import linkInBioModelMockup1 from '../../assets/work/link-in-bio/link-in-bio-model-mockup-1.webp';
+import linkInBioModelMockup2 from '../../assets/work/link-in-bio/link-in-bio-model-mockup-2.webp';
 ---
 
 <BaseLayout title="Link in Bio – James Yap" currentTab="Design" isCaseStudy>
@@ -37,55 +45,57 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </section>
 
     <!-- GALLERY: each "row" holds 1, 2 or 3 images or videos.
-         width and height are the file's real size in pixels. They let
-         the browser save the right space before the file loads.
-         loading="lazy" = wait to load until the visitor scrolls near. -->
+         Image is Astro's version of img. It makes several sizes of each
+         photo, and waits to load it until the visitor scrolls near.
+         sizes = how wide the photo appears (see src/image-sizes.js).
+         On videos, width and height are the file's real size in pixels.
+         They let the browser save the right space before it loads. -->
 
     <!-- Row 1: one video -->
     <div class="row">
       <video autoplay muted loop playsinline width="1828" height="1332"
-             poster="/images/link-in-bio/link-in-bio-shot-01-web.jpg"
-             src="/images/link-in-bio/link-in-bio-shot-01-web.mp4"
+             poster="/videos/link-in-bio/link-in-bio-shot-01-web.jpg"
+             src="/videos/link-in-bio/link-in-bio-shot-01-web.mp4"
              aria-label="Scrolling wall of Link in Bio templates"></video>
     </div>
 
     <!-- Row 2: one video, one photo -->
     <div class="row">
       <video autoplay muted loop playsinline width="1080" height="1440"
-             poster="/images/link-in-bio/link-in-bio-shot-04.jpg"
-             src="/images/link-in-bio/link-in-bio-shot-04.mp4"
+             poster="/videos/link-in-bio/link-in-bio-shot-04.jpg"
+             src="/videos/link-in-bio/link-in-bio-shot-04.mp4"
              aria-label="Editing a Link in Bio template in Canva"></video>
-      <img src="/images/link-in-bio/link-in-bio-model-mockup-1.webp" width="1545" height="2060" loading="lazy"
-           alt="Person in a denim jacket holding a phone showing a dark green Link in Bio page">
+      <Image src={linkInBioModelMockup1} sizes={half}
+             alt="Person in a denim jacket holding a phone showing a dark green Link in Bio page" />
     </div>
 
     <!-- Row 3: one photo -->
     <div class="row">
-      <img src="/images/link-in-bio/link-in-bio-model-mockup-2.webp" width="2504" height="1670" loading="lazy"
-           alt="Hands holding a phone showing a red and pink Link in Bio page">
+      <Image src={linkInBioModelMockup2} sizes={full}
+             alt="Hands holding a phone showing a red and pink Link in Bio page" />
     </div>
 
     <!-- Row 4: two videos -->
     <div class="row">
       <video autoplay muted loop playsinline width="1080" height="1080"
-             poster="/images/link-in-bio/link-in-bio-shot-06.jpg"
-             src="/images/link-in-bio/link-in-bio-shot-06.mp4"
+             poster="/videos/link-in-bio/link-in-bio-shot-06.jpg"
+             src="/videos/link-in-bio/link-in-bio-shot-06.mp4"
              aria-label="Gaming and author templates on two phones"></video>
       <video autoplay muted loop playsinline width="1080" height="1080"
-             poster="/images/link-in-bio/link-in-bio-shot-02.jpg"
-             src="/images/link-in-bio/link-in-bio-shot-02.mp4"
+             poster="/videos/link-in-bio/link-in-bio-shot-02.jpg"
+             src="/videos/link-in-bio/link-in-bio-shot-02.mp4"
              aria-label="Photographer and streamer templates on two phones"></video>
     </div>
 
     <!-- Row 5: two videos -->
     <div class="row">
       <video autoplay muted loop playsinline width="1080" height="1080"
-             poster="/images/link-in-bio/link-in-bio-shot-03-web.jpg"
-             src="/images/link-in-bio/link-in-bio-shot-03-web.mp4"
+             poster="/videos/link-in-bio/link-in-bio-shot-03-web.jpg"
+             src="/videos/link-in-bio/link-in-bio-shot-03-web.mp4"
              aria-label="Art gallery and BrandFlow templates on two phones"></video>
       <video autoplay muted loop playsinline width="1080" height="1080"
-             poster="/images/link-in-bio/link-in-bio-shot-05.jpg"
-             src="/images/link-in-bio/link-in-bio-shot-05.mp4"
+             poster="/videos/link-in-bio/link-in-bio-shot-05.jpg"
+             src="/videos/link-in-bio/link-in-bio-shot-05.mp4"
              aria-label="Real estate and cafe templates on two phones"></video>
     </div>
 

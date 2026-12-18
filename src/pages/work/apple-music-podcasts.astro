@@ -2,6 +2,15 @@
 // CASE STUDY. Web address: /work/apple-music-podcasts
 // The header, footer and <head> come from BaseLayout.astro.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// Astro's image component, and how wide images appear on the page
+import { Image } from 'astro:assets';
+import { half } from '../../image-sizes.js';
+
+// The images on this page. Each one gets a short name to use below.
+import appleMusicTshirtMockup from '../../assets/work/apple-music-podcasts/apple-music-tshirt-mockup.webp';
+import applePodcastsPhoneMockup1 from '../../assets/work/apple-music-podcasts/apple-podcasts-phone-mockup-1.webp';
+import applePodcastsPhoneMockup2 from '../../assets/work/apple-music-podcasts/apple-podcasts-phone-mockup-2.webp';
 ---
 
 <BaseLayout title="Canva x Apple Music & Apple Podcasts – James Yap" currentTab="Design" isCaseStudy>
@@ -38,9 +47,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </section>
 
     <!-- GALLERY: each "row" holds 1, 2 or 3 images or videos.
-         width and height are the file's real size in pixels. They let
-         the browser save the right space before the file loads.
-         loading="lazy" = wait to load until the visitor scrolls near. -->
+         Image is Astro's version of img. It makes several sizes of each
+         photo, and waits to load it until the visitor scrolls near.
+         sizes = how wide the photo appears (see src/image-sizes.js).
+         On videos, width and height are the file's real size in pixels.
+         They let the browser save the right space before it loads. -->
 
     <!-- Row 1: hype reel, with sound. An <iframe> is a window onto
          another website: here, Vimeo's video player. The visitor
@@ -55,34 +66,34 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <!-- Row 2: Apple Music webpage on a laptop -->
     <div class="row">
       <video autoplay muted loop playsinline width="1920" height="1080"
-             poster="/images/apple/apple-music-laptop-mockup.jpg"
-             src="/images/apple/apple-music-laptop-mockup.mp4"
+             poster="/videos/apple-music-podcasts/apple-music-laptop-mockup.jpg"
+             src="/videos/apple-music-podcasts/apple-music-laptop-mockup.mp4"
              aria-label="Canva webpage for Apple Music scrolling on a laptop"></video>
     </div>
 
     <!-- Row 3: one video, one photo -->
     <div class="row">
       <video autoplay muted loop playsinline width="1246" height="1662"
-             poster="/images/apple/apple-music-phone-mockup.jpg"
-             src="/images/apple/apple-music-phone-mockup.mp4"
+             poster="/videos/apple-music-podcasts/apple-music-phone-mockup.jpg"
+             src="/videos/apple-music-podcasts/apple-music-phone-mockup.mp4"
              aria-label="Apple Music artist page for The Pastel Rebellion on a phone"></video>
-      <img src="/images/apple/apple-music-tshirt-mockup.webp" width="1800" height="2400" loading="lazy"
-           alt="Man wearing a white T-shirt that reads Synthwave Saved Me">
+      <Image src={appleMusicTshirtMockup} sizes={half}
+             alt="Man wearing a white T-shirt that reads Synthwave Saved Me" />
     </div>
 
     <!-- Row 4: album art carousel -->
     <div class="row">
       <video autoplay muted loop playsinline width="1920" height="1080"
-             poster="/images/apple/apple-music-album-art-carousel-web.jpg"
-             src="/images/apple/apple-music-album-art-carousel-web.mp4"
+             poster="/videos/apple-music-podcasts/apple-music-album-art-carousel-web.jpg"
+             src="/videos/apple-music-podcasts/apple-music-album-art-carousel-web.mp4"
              aria-label="Carousel of album cover art"></video>
     </div>
 
     <!-- Row 5: Apple Podcasts video -->
     <div class="row">
       <video autoplay muted loop playsinline width="2036" height="1016"
-             poster="/images/apple/apple-podcasts-hero-web.jpg"
-             src="/images/apple/apple-podcasts-hero-web.mp4"
+             poster="/videos/apple-music-podcasts/apple-podcasts-hero-web.jpg"
+             src="/videos/apple-music-podcasts/apple-podcasts-hero-web.mp4"
              aria-label="Canva and Apple Podcasts promotional video"></video>
     </div>
 
@@ -98,24 +109,24 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <!-- Row 6: podcast templates webpage -->
     <div class="row">
       <video autoplay muted loop playsinline width="1440" height="900"
-             poster="/images/apple/apple-podcasts-template-interface-web.jpg"
-             src="/images/apple/apple-podcasts-template-interface-web.mp4"
+             poster="/videos/apple-music-podcasts/apple-podcasts-template-interface-web.jpg"
+             src="/videos/apple-music-podcasts/apple-podcasts-template-interface-web.mp4"
              aria-label="Grid of podcast cover templates on the Canva webpage"></video>
     </div>
 
     <!-- Row 7: two photos -->
     <div class="row">
-      <img src="/images/apple/apple-podcasts-phone-mockup-1.webp" width="1249" height="1249" loading="lazy"
-           alt="Hand holding a phone showing the Societal Soundwaves podcast">
-      <img src="/images/apple/apple-podcasts-phone-mockup-2.webp" width="1243" height="1243" loading="lazy"
-           alt="Person holding a phone showing podcast episodes">
+      <Image src={applePodcastsPhoneMockup1} sizes={half}
+             alt="Hand holding a phone showing the Societal Soundwaves podcast" />
+      <Image src={applePodcastsPhoneMockup2} sizes={half}
+             alt="Person holding a phone showing podcast episodes" />
     </div>
 
     <!-- Row 8: podcast stories -->
     <div class="row">
       <video autoplay muted loop playsinline width="1920" height="1080"
-             poster="/images/apple/apple-podcasts-stories-web.jpg"
-             src="/images/apple/apple-podcasts-stories-web.mp4"
+             poster="/videos/apple-music-podcasts/apple-podcasts-stories-web.jpg"
+             src="/videos/apple-music-podcasts/apple-podcasts-stories-web.mp4"
              aria-label="Social media story templates for podcasts"></video>
     </div>
 

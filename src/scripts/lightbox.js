@@ -42,6 +42,10 @@ let finishOpening = null; // jumps to the end of the opening animation
 // The small image on an artwork's card
 const thumbnailOf = (index) => links[index].querySelector("img");
 
+// The thumbnail file the browser picked. Astro offers several sizes, and
+// this is the one already on screen, so there's nothing new to download.
+const thumbnailFile = (index) => thumbnailOf(index).currentSrc || thumbnailOf(index).src;
+
 // The artwork's images in the lightbox, as a list
 const shownImages = () => [...imageHolder.children];
 
@@ -96,7 +100,7 @@ function makeCopy(src, box) {
 // The large image if it's ready, otherwise the thumbnail
 function bestSource(image) {
   const ready = image.complete && image.naturalWidth > 0;
-  return ready ? image.src : thumbnailOf(current).src;
+  return ready ? image.src : thumbnailFile(current);
 }
 
 
@@ -119,7 +123,7 @@ function showArtwork(index) {
 
     // Show the thumbnail underneath until the large image is ready
     if (number === 0) {
-      image.style.backgroundImage = `url("${thumbnail.src}")`;
+      image.style.backgroundImage = `url("${thumbnailFile(index)}")`;
       image.onload = () => { image.style.backgroundImage = ""; };
     }
     return image;
@@ -185,7 +189,7 @@ function openLightbox(index) {
   if (!reducedMotion.matches) {
     const start = thumbnail.getBoundingClientRect();
     const end = pictureBox(shownImages()[0]);
-    copy = makeCopy(thumbnail.src, start);
+    copy = makeCopy(thumbnailFile(index), start);
     copy.animate([asStyles(start), asStyles(end)], { duration: OPEN_TIME, easing: "ease-out", fill: "forwards" });
     thumbnail.style.visibility = "hidden";
     imageHolder.style.visibility = "hidden";

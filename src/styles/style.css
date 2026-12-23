@@ -483,6 +483,14 @@ article video {
   height: auto; /* keeps each file's own shape */
 }
 
+/* A row with a fixed shape (ratio in the content file): every item takes
+   that shape, cropped to fill it, like Figma's Fill mode */
+.row.fixed-ratio img,
+.row.fixed-ratio video {
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+}
+
 /* A Vimeo player in a row. It has no shape of its own, so we set one:
    16 / 9 is a standard widescreen video. */
 .row iframe {
@@ -757,12 +765,8 @@ html.lightbox-open {
     display: contents;
   }
 
-  /* Order from the Mobile frame: Link in Bio, Disney, Apple,
-     Pinterest. Higher numbers go later; the default is 0, so only
-     the second card in each column needs moving down. */
-  .work-grid > div > article:last-child {
-    order: 1;
-  }
+  /* The order of the cards on phones is set on each card in the HTML,
+     with style="order: N" (see DesignGrid.astro and illustration.astro) */
 
   /* Case study: the intro and the gallery rows stack. The intro goes
      in the order of the HTML: title, summary, then the grey boxes. */

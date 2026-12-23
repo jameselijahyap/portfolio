@@ -39,16 +39,21 @@ const work = defineCollection({
       year: z.number(),
       roles: z.array(z.string()), // array = a list
       designTeam: z.string(),
-      button,
+      button: button.optional(), // optional: leave it out for no button
       gallery: z.array(
         z.union([
           // Either a row of 1 to 3 photos or videos...
           z.strictObject({
             row: z.array(z.union([photo, video, vimeo])).min(1).max(3),
             swipe: z.boolean().default(false), // swipes sideways on phones
+            // Optional: one shape for every item in the row, as width / height,
+            // e.g. "3 / 4". Items are cropped to fit, like Figma's Fill.
+            // Leave it out and each item keeps its own shape.
+            ratio: z.string().optional(),
           }),
-          // ...or a block of text with a button
-          z.strictObject({ text: z.string(), button }),
+          // ...or a block of text, with an optional button.
+          // A blank line in the text starts a new paragraph.
+          z.strictObject({ text: z.string(), button: button.optional() }),
         ])
       ),
     });

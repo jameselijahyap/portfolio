@@ -48,7 +48,8 @@ function photoSizes(count: number, swipe: boolean) {
 
       <div class="summary">
         <Summary />
-        <a class="button" href={button.link} target="_blank" rel="noopener">{button.label}</a>
+        <!-- The button, only if the content file has one ("&&" = "and then") -->
+        {button && <a class="button" href={button.link} target="_blank" rel="noopener">{button.label}</a>}
       </div>
 
       <div class="details">
@@ -71,13 +72,16 @@ function photoSizes(count: number, swipe: boolean) {
         // with the summary above.
         <section class="intro grid-12">
           <div class="summary">
-            <p>{block.text}</p>
-            <a class="button" href={block.button.link} target="_blank" rel="noopener">{block.button.label}</a>
+            {/* split = cut the text at each blank line, making one paragraph per piece */}
+            {block.text.trim().split(/\n\s*\n/).map((paragraph) => <p>{paragraph}</p>)}
+            {block.button && <a class="button" href={block.button.link} target="_blank" rel="noopener">{block.button.label}</a>}
           </div>
         </section>
       ) : (
-        // A row of 1 to 3 photos or videos
-        <div class:list={['row', { swipe: block.swipe }]}>
+        // A row of 1 to 3 photos or videos. With a ratio, every item in the
+        // row gets that shape (style.css reads it as --ratio).
+        <div class:list={['row', { swipe: block.swipe, 'fixed-ratio': block.ratio }]}
+             style={block.ratio ? `--ratio: ${block.ratio}` : undefined}>
           {block.row.map((item) => {
             // Photo. Photos in the first row load straight away (priority).
             // The rest wait until the visitor scrolls near.
@@ -89,11 +93,14 @@ function photoSizes(count: number, swipe: boolean) {
 
             // Video that plays by itself, silently, on repeat. width and
             // height let the browser save the right space before it loads.
+            // The address waits in data-src, and preload="none" stops early
+            // loading: the script at the bottom loads each video only when
+            // it comes near the screen. Until then, the poster shows.
             if ('video' in item) return (
-              <video autoplay muted loop playsinline
+              <video autoplay muted loop playsinline preload="none"
                      width={item.width} height={item.height}
                      poster={`/videos/${project.id}/${item.poster}`}
-                     src={`/videos/${project.id}/${item.video}`}
+                     data-src={`/videos/${project.id}/${item.video}`}
                      aria-label={item.description}></video>
             );
 
@@ -115,5 +122,22 @@ function photoSizes(count: number, swipe: boolean) {
   <!-- Vimeo's own script, only on pages that need it.
        is:inline = leave this script exactly as it is -->
   {hasVimeo && <script is:inline src="https://player.vimeo.com/api/player.js" defer></script>}
+
+  <!-- Loads each video when it comes within one screen of being visible.
+       IntersectionObserver = the browser tells us when something nears the
+       screen, so we don't have to keep checking. -->
+  <script>
+    const nearScreen = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const video = entry.target as HTMLVideoElement;
+        video.src = video.dataset.src!; // give it its real address
+        video.play().catch(() => {});   // start playing; ignore it if the browser says no
+        nearScreen.unobserve(video);    // done with this one
+      });
+    }, { rootMargin: "100% 0px" }); // "near" = within one screen above or below
+
+    document.querySelectorAll<HTMLVideoElement>(".row video[data-src]").forEach((video) => nearScreen.observe(video));
+  </script>
 
 </BaseLayout>

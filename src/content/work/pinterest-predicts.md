@@ -40,8 +40,8 @@ gallery:
         description: "Pink Pinterest Pin template titled 3 Tips for an Epic 30 and Flirty Party"
       - video: pinterest-predicts-instagram-story-web.mp4
         poster: pinterest-predicts-instagram-story-web.jpg
-        width: 560
-        height: 840
+        width: 1080
+        height: 1620
         description: "Wedding Instagram story template"
     swipe: true
 

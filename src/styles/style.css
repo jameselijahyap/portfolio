@@ -8,8 +8,20 @@
   --color-background: #FFFFFF;
   --color-text: #111111;
   --color-text-muted: #6B6B6B;
-  --color-border: #CBCCC3; /* line under the current tab, button outline */
+  --color-text-inverse: #FFFFFF; /* white text, for the landing picture */
+  --color-border: #CBCCC3; /* button outline */
   --color-surface: #F5F5F5; /* grey information boxes */
+
+  /* The main colour of each landing picture, from afternoon to night */
+  --color-art-4pm: #D4CCAD;
+  --color-art-6pm: #785C80;
+  --color-art-8pm: #333366;
+  --color-art-10pm: #666B6B;
+
+  /* Header sizes. The mobile section changes them. */
+  --header-height: 46px;  /* the white bar */
+  --header-padding: 12px; /* above and below the links */
+  --page-top: 110px;      /* screen top to where the page content starts */
 
   /* Spacing */
   --space-xs: 4px;
@@ -63,7 +75,8 @@
    Most elements inside body inherit (copy) its text styles.
    ========================================================== */
 body {
-  padding: 0 var(--space-lg) var(--space-xl); /* top 0, sides 24px, bottom 32px */
+  /* Top: room for the fixed header. Sides 24px. Bottom 32px. */
+  padding: var(--page-top) var(--space-lg) var(--space-xl);
   background-color: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-body);
@@ -75,29 +88,6 @@ body {
 /* ==========================================================
    4. TEXT STYLES
    ========================================================== */
-
-/* Everything in the header is grey unless a rule below changes it */
-header {
-  color: var(--color-text-muted);
-}
-
-/* Your name. Figma style: Logotype */
-.logo {
-  justify-self: start; /* only the name is clickable, not the whole column */
-  font-family: var(--font-logo);
-  font-size: 30px;
-  font-weight: 300; /* 300 = Light */
-  line-height: 35px;
-}
-
-/* Your name is a link. This stops it turning blue and underlined.
-   On the home page the link is inside .logo. On other pages the
-   link is .logo itself. The comma covers both. */
-.logo a,
-a.logo {
-  color: inherit;
-  text-decoration: none;
-}
 
 /* Project titles. Figma style: Heading/Small/Desktop */
 h2 {
@@ -116,97 +106,111 @@ button {
   cursor: pointer; /* shows the hand when you hover */
 }
 
-/* Tabs. Figma style: Label/Caps */
-nav a {
-  color: inherit;
-  text-decoration: none; /* removes the link underline */
-  text-transform: uppercase;
-}
-
-/* The tab for the section we're in is black, not grey */
-nav a[aria-current] {
-  color: var(--color-text);
-}
-
 /* Copyright line */
 footer {
   text-transform: uppercase;
 }
 
 /* ==========================================================
-   5. HEADER LAYOUT
-   Grid is like a Figma layout grid: we set the columns and
-   each item drops into the next free one.
+   5. HEADER
+   A thin white bar fixed to the top of the screen. The Info panel
+   opens underneath it, inside the same white box.
    ========================================================== */
-header {
-  display: grid;
-  /* The same 12 columns as .grid-12. Set here rather than with the
-     class, so the header on every page updates without editing it. */
-  grid-template-columns: repeat(12, 1fr);
-  column-gap: var(--space-lg);
-  align-items: start;
-
-  /* The header reaches the screen edges, and its padding brings the
-     content back in line with the rest of the page */
-  margin: 0 calc(-1 * var(--space-lg));
-  padding: var(--space-lg);
-
-  /* Keeps the header at the top of the screen while you scroll */
-  position: sticky;
+.site-header {
+  /* "fixed" keeps it in the same place while the page scrolls.
+     left 0 and right 0 stretch it across the whole window. */
+  position: fixed;
   top: 0;
-  z-index: 1; /* sits in front of the work grid */
+  left: 0;
+  right: 0;
+  z-index: 5; /* in front of the page, behind the lightbox (10) */
+  padding: var(--header-padding) var(--space-lg);
   background-color: var(--color-background);
 
-  /* On small screens the open info panel can be taller than the
-     screen. This lets you scroll inside the header to reach it all. */
+  /* On short screens the open panel can be taller than the window.
+     This lets you scroll inside the header to reach all of it. */
   max-height: 100vh;  /* for older browsers */
   max-height: 100dvh; /* 100% of the visible screen height */
   overflow-y: auto;
 }
 
-/* Name: columns 1 to 4 */
+/* THE BAR. Desktop: the 12-column grid, with your name in columns 1 to 4
+   and the links in columns 10 to 12.
+   "baseline" lines up the bottoms of the letters, so the name and the
+   links sit on one line even though they're different sizes. */
+.header-bar {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--space-lg);
+  align-items: baseline;
+  /* The bar's height, so the header is exactly 46px:
+     46 - 12 above - 12 below = 22 */
+  height: calc(var(--header-height) - 2 * var(--header-padding));
+}
+
+/* Your name. Figma style: Nav/Logotype/Desktop */
 .logo {
   grid-column: 1 / span 4;
+  justify-self: start; /* only the name is clickable, not the whole column */
+  font-family: var(--font-logo);
+  font-size: 18px;
+  font-weight: 300; /* 300 = Light */
+  line-height: 22px;
+  text-transform: uppercase; /* JAMES YAP */
 }
 
-/* Tagline: columns 5 to 8. ">" means "directly inside", so this
-   skips the paragraphs in the info panel. Column 9 stays empty. */
-header > p {
-  grid-column: 5 / span 4;
-}
-
-/* Info button: columns 10 to 12, pushed to the right edge */
-header > button {
+/* The three links: spread across columns 10 to 12, as in Figma.
+   space-between puts Design on the left, Info on the right edge. */
+.header-links {
   grid-column: 10 / span 3;
-  justify-self: end; /* right-align, and only as wide as its text */
+  display: flex;
+  justify-content: space-between;
+  /* On narrower windows the three columns get tight. These keep at least
+     24px between the links, and let them grow leftwards past column 10
+     while staying lined up with the right edge. */
+  gap: var(--space-lg);
+  min-width: max-content;
+  justify-self: end;
+  width: 100%;
+  align-items: baseline;
+  font-size: 16px; /* Figma style: Body/Regular */
+  line-height: 22px;
 }
 
-/* Tabs: on their own row below, side by side */
-nav {
-  grid-column: 1 / -1; /* stretch from the first column to the last */
-  display: flex;       /* flex = auto layout */
-  margin-top: var(--space-2xl);
+/* Every link in the bar, including your name and the Info button:
+   grey, no underline. On the home page your name's link is inside .logo;
+   on other pages the link is .logo itself. The commas cover all of them. */
+.logo a,
+a.logo,
+.header-links a,
+.header-links button {
+  color: var(--color-text-muted);
+  text-decoration: none;
 }
 
-nav a {
-  padding: var(--space-sm) 12px;
-  border-bottom: 1px solid transparent; /* invisible until needed */
-}
-
-nav a[aria-current] {
-  border-bottom-color: var(--color-border);
-}
-
-/* :hover = while the mouse is over it */
-.logo a:hover,
-a.logo:hover,
-button:hover,
-nav a:hover {
+/* The current page is black. So is Info while the panel is open. */
+.header-links a[aria-current],
+.header-links button[aria-expanded="true"] {
   color: var(--color-text);
 }
 
-nav a:hover {
-  border-bottom-color: var(--color-text);
+/* Hover: black, fading over 0.15 seconds.
+   "hover: hover" means only devices with a mouse or trackpad, so a tap
+   on a phone doesn't leave a link stuck black. */
+@media (hover: hover) {
+  .logo a,
+  a.logo,
+  .header-links a,
+  .header-links button {
+    transition: color 0.15s;
+  }
+
+  .logo a:hover,
+  a.logo:hover,
+  .header-links a:hover,
+  .header-links button:hover {
+    color: var(--color-text);
+  }
 }
 
 /* ----------------------------------------------------------
@@ -215,24 +219,21 @@ nav a:hover {
    1fr (as tall as the text). "transition" animates in between.
    ---------------------------------------------------------- */
 .info-panel {
-  grid-column: 1 / -1; /* stretch across the whole header */
   display: grid;
   grid-template-rows: 0fr;
   visibility: hidden; /* so the Tab key skips the hidden links */
-  transition: grid-template-rows 0.3s ease-out,
-              margin-top 0.3s ease-out,
-              visibility 0.3s;
+  transition: grid-template-rows 0.3s ease-out, visibility 0.3s;
 }
 
-/* "+" means "the element right after". So: when the button says
-   it's expanded, open the panel that follows it. */
-button[aria-expanded="true"] + .info-panel {
+/* The panel is the next thing after the bar, so this reads: when the
+   Info button inside the header says it's expanded, open the panel.
+   ":has" means "the header that contains...". */
+.site-header:has(button[aria-expanded="true"]) .info-panel {
   grid-template-rows: 1fr;
-  margin-top: var(--space-2xl);
   visibility: visible;
 }
 
-/* About, Work and Contact: the same 12 columns as the header */
+/* About, Work and Contact: the same 12 columns as the bar */
 .info-columns {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -241,25 +242,33 @@ button[aria-expanded="true"] + .info-panel {
   min-height: 0;    /* allows it to shrink to nothing */
   overflow: hidden; /* hides the text while closed */
   color: var(--color-text);
+  line-height: normal; /* Arial's own line spacing, as in Figma */
 }
 
-/* Lined up under the name, the tagline and the Info button.
-   :nth-child(2) means "the second one". */
-.info-columns > section:nth-child(1) { grid-column: 1 / span 4; }  /* About */
-.info-columns > section:nth-child(2) { grid-column: 5 / span 4; }  /* Work */
-.info-columns > section:nth-child(3) { grid-column: 10 / span 3; } /* Contact */
+/* Open, Figma has 24px above the panel and 32px below it. The header
+   already has 12px below, so add 20px more. This spacing goes on the
+   sections (not the panel) so it disappears too when the panel closes. */
+.info-columns > section {
+  margin: var(--space-lg) 0 20px;
+}
+
+/* Lined up under your name, the middle of the page, and the links */
+.info-about   { grid-column: 1 / span 4; }
+.info-work    { grid-column: 5 / span 4; }
+.info-contact { grid-column: 10 / span 3; }
 
 /* Grey labels: About, Work, Contact */
 .info-columns h2 {
   margin-bottom: var(--space-xs);
   color: var(--color-text-muted);
   font-size: 16px;
-  line-height: 19px;
+  line-height: normal;
 }
 
-/* A one-line space between paragraphs that follow each other */
+/* A one-line space between paragraphs that follow each other.
+   1lh = the height of one line of text. */
 .info-columns p + p {
-  margin-top: 19px;
+  margin-top: 1lh;
 }
 
 /* Contact links: one per line, only as wide as their text */
@@ -506,7 +515,7 @@ footer {
 
   position: fixed; /* stays put, covering the screen */
   inset: 0;        /* 0 from the top, right, bottom and left */
-  z-index: 10;     /* in front of the sticky header */
+  z-index: 10;     /* in front of the header (5) */
   background-color: var(--color-background);
   color: var(--color-text);
 }
@@ -661,6 +670,14 @@ html.lightbox-open {
    replace the matching rules above.
    ========================================================== */
 @media (max-width: 767px) {
+  /* Smaller header sizes for the Mobile frame */
+  :root {
+    --header-height: 44px;
+    --page-top: 65px;
+  }
+
+  /* No top padding here: on mobile the header takes up its own space
+     at the top of the page (see "Header" below) */
   body {
     padding: 0 20px 20px;
   }
@@ -676,48 +693,51 @@ html.lightbox-open {
     line-height: 22px;
   }
 
-  /* Header: everything stacks in 1 column */
-  header {
-    grid-template-columns: 1fr;
-    margin: 0 -20px;
-    padding: 20px 20px var(--space-lg);
+  /* Header: "sticky" instead of "fixed". It still stays at the top of
+     the screen while you scroll, but it takes up its own space in the
+     page, so opening Info at the top pushes the page down.
+     The negative side margins stretch it to the screen edges.
+     margin-bottom: 65px to the content, minus the 44px bar = 21px. */
+  .site-header {
+    position: sticky;
+    margin: 0 -20px calc(var(--page-top) - var(--header-height));
+    padding: var(--header-padding) 20px;
   }
 
-  /* The Mobile frame has no intro text. ">" means "directly inside",
-     so this doesn't hide the paragraphs in the info panel. */
-  header > p {
-    display: none;
+  /* The bar: one row, with your name and the three links spread evenly.
+     "contents" lets the three links join the bar directly, so all four
+     items share the space between them. */
+  .header-bar {
+    display: flex;
+    justify-content: space-between;
   }
 
-  /* One column now, so undo the desktop column positions.
-     "auto" = just take the next free place. */
-  .logo,
-  header > button {
-    grid-column: auto;
+  .header-links {
+    display: contents;
+    font-size: 15px; /* Figma style: Nav/Link/Mobile */
+    line-height: 20px;
   }
 
-  header > button {
-    justify-self: start; /* back to the left, as in the Mobile frame */
-    margin-top: var(--space-lg);
-  }
-
-  nav {
-    margin-top: var(--space-xl);
+  .logo {
+    font-size: 16px; /* Figma style: Nav/Logotype/Mobile */
+    line-height: 20px;
   }
 
   /* Info panel: the three sections stack, 24px apart */
-  button[aria-expanded="true"] + .info-panel {
-    margin-top: var(--space-xl);
-  }
-
   .info-columns {
     grid-template-columns: 1fr;
     row-gap: var(--space-lg);
   }
 
-  .info-columns > section:nth-child(n) {
+  /* Written the same way as the desktop rule, so this one wins */
+  .info-columns > section {
     grid-column: auto;
+    margin: 0;
   }
+
+  /* Space above the first section and below the last (see desktop) */
+  .info-columns > .info-about   { margin-top: var(--space-lg); }
+  .info-columns > .info-contact { margin-bottom: 20px; }
 
   /* The Mobile frame has no "About" label */
   .info-about h2 {

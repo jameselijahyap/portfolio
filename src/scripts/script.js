@@ -4,27 +4,45 @@
    This file only flips the button between "open" and "closed".
    The button always says "Info", whether the panel is open or not.
    style.css does the showing, hiding and animating.
+
+   The panel closes in three ways:
+   1. clicking Info again
+   2. clicking anywhere outside the header
+   3. pressing Escape
    ========================================================== */
 
-// Find the Info button. "const" gives something a name so we can reuse it.
-const infoButton = document.querySelector('button[aria-controls="info-panel"]');
+// Find the header and the Info button. "const" gives something a name.
+const header = document.querySelector(".site-header");
+const infoButton = header.querySelector('button[aria-controls="info-panel"]');
 
-// Run the code between the { } each time the button is clicked
+// Small helpers, so each job is written once.
+// isOpen() answers true or false. setOpen(true) opens, setOpen(false) closes.
+const isOpen = () => infoButton.getAttribute("aria-expanded") === "true";
+const setOpen = (open) => infoButton.setAttribute("aria-expanded", open);
+
+// 1. Clicking Info switches to the opposite. "!" means "not".
 infoButton.addEventListener("click", () => {
-
-  // Is the panel open right now? The answer is true or false.
-  const isOpen = infoButton.getAttribute("aria-expanded") === "true";
-
-  // Switch to the opposite. "!" means "not".
-  infoButton.setAttribute("aria-expanded", !isOpen);
+  setOpen(!isOpen());
 });
 
-// Close the panel when the Escape key is pressed.
+// 2. Clicking outside the header closes the panel.
+// "true" at the end makes this run FIRST, before the page reacts to the
+// click. That lets us cancel the click, so it only closes the panel and
+// doesn't also open the project card or artwork underneath.
+window.addEventListener("click", (event) => {
+  // Only act while the panel is open, and only on clicks outside the header
+  if (!isOpen() || header.contains(event.target)) return;
+
+  event.preventDefault();  // don't follow a link that was clicked
+  event.stopPropagation(); // don't let anything else react to this click
+  setOpen(false);
+}, true);
+
+// 3. Escape closes the panel.
 // "keydown" runs each time any key is pressed anywhere on the page.
 document.addEventListener("keydown", (event) => {
-  // Only act on Escape, and only while the panel is open
-  if (event.key === "Escape" && infoButton.getAttribute("aria-expanded") === "true") {
-    infoButton.setAttribute("aria-expanded", "false");
+  if (event.key === "Escape" && isOpen()) {
+    setOpen(false);
     infoButton.focus(); // put keyboard focus back on the button
   }
 });

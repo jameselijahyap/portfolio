@@ -818,3 +818,370 @@ html.lightbox-open {
     display: none;
   }
 }
+
+/* ==========================================================
+   11. LANDING
+   The full-screen welcome on the home page. It sits on top of the
+   Design page, and landing.js pushes it up or pulls it down by
+   switching the class "landing-shown" on the <html> tag.
+   ========================================================== */
+:root {
+  --push: 0.8s cubic-bezier(0.22, 1, 0.36, 1); /* the push: time and easing */
+}
+
+/* Pushed up (the starting point when the class is off): above the screen,
+   and hidden once it gets there. "visibility 0s 0.8s" = hide it only
+   after the 0.8 second slide has finished. */
+.landing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4; /* in front of the Design page, behind the header (5) */
+  height: 100vh;  /* for older browsers */
+  height: 100svh; /* the screen height, even with phone toolbars showing */
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-background);
+  touch-action: none; /* swipes here are ours, not the browser's */
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform var(--push), visibility 0s 0.8s;
+}
+
+/* Showing: in place, visible straight away */
+.landing-shown .landing {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--push);
+}
+
+/* While the landing shows, the page can't scroll, and the Design page
+   waits one screen lower. Pushing slides both up together. */
+.landing-shown {
+  overflow: hidden;
+}
+
+body > main,
+body > footer {
+  transition: transform var(--push);
+}
+
+.landing-shown body > main,
+.landing-shown body > footer {
+  transform: translateY(100vh);
+  transform: translateY(100svh);
+}
+
+/* The header on the landing: see-through, with white text.
+   It fades back to the white bar as the landing moves up. */
+.site-header {
+  transition: background-color 0.4s;
+}
+
+.landing-shown .site-header {
+  background-color: transparent;
+}
+
+/* No scrollbar while the landing shows, so the page is a little wider than
+   on Design. This extra padding on the right (the scrollbar's width,
+   measured in Landing.astro) keeps the header and the words in exactly the
+   same place, so nothing jumps when the scrollbar appears after the push.
+   On phones and trackpads the scrollbar floats, so it's 0. */
+.landing-shown .site-header,
+.landing-shown .landing-intro {
+  padding-right: calc(var(--space-lg) + var(--scrollbar, 0px));
+}
+
+.landing-shown .site-header :is(.logo a, a.logo, .header-links a, .header-links button) {
+  color: var(--color-text-inverse);
+}
+
+/* The Info panel opened over the art: all its text is white, on a dark
+   shade (the same colours as the shade behind the header) so it stays
+   readable over the bright pictures. The shade fades out softly below. */
+.landing-shown .site-header:has(button[aria-expanded="true"]) {
+  background-color: transparent;
+  background-image: linear-gradient(rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.48));
+  box-shadow: 0 32px 48px rgb(0 0 0 / 0.3);
+}
+
+.landing-shown .info-columns,
+.landing-shown .info-columns h2 {
+  color: var(--color-text-inverse);
+}
+
+/* Figma: "On art hover = white at 70%" */
+@media (hover: hover) {
+  .site-header :is(.logo a, a.logo, .header-links a, .header-links button) {
+    transition: color 0.15s, opacity 0.15s;
+  }
+
+  .landing-shown .site-header :is(.logo a, a.logo, .header-links a, .header-links button):hover {
+    color: var(--color-text-inverse);
+    opacity: 0.7;
+  }
+}
+
+/* ----------------------------------------------------------
+   The art: fills all the space above the words
+   ---------------------------------------------------------- */
+.landing-art {
+  position: relative;
+  flex: 1;        /* take all the height that's left */
+  min-height: 0;  /* allows it to shrink on short windows */
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Each picture's main colour shows while it loads (Figma: Room) */
+  background-color: var(--color-art-4pm);
+  transition: background-color 1.3s;
+}
+
+.landing-art[data-hour="1"] { background-color: var(--color-art-6pm); }
+.landing-art[data-hour="2"] { background-color: var(--color-art-8pm); }
+.landing-art[data-hour="3"] { background-color: var(--color-art-10pm); }
+
+/* The four pictures sit on top of each other. Only the one marked "on"
+   is visible. The 1.3 second opacity change is the crossfade.
+   "cover" fills the space and crops the edges, centred. */
+.landing-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  opacity: 0;
+  transition: opacity 1.3s ease;
+}
+
+.landing-art img.on {
+  opacity: 1;
+}
+
+/* Two soft shades on top of the picture (Figma):
+   ::before = the dark shade behind the header, 150px tall
+   ::after  = the fade to white at the bottom, 238px tall */
+.landing-art::before,
+.landing-art::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none; /* clicks go through to the art */
+}
+
+.landing-art::before {
+  top: 0;
+  height: 150px;
+  background: linear-gradient(rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.48) 38%, transparent);
+}
+
+.landing-art::after {
+  bottom: 0;
+  height: 238px;
+  background: linear-gradient(rgb(255 255 255 / 0), var(--color-background));
+}
+
+/* ----------------------------------------------------------
+   The ring cursor (Figma: Ring cursor). 64px, centred on the mouse.
+   landing.js moves it and draws the four quarters.
+   ---------------------------------------------------------- */
+.landing-ring {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px; /* centre it on the mouse point */
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 0.25s, scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-ring.in  { opacity: 1; scale: 1; }  /* mouse over the art */
+.landing-ring.hit { scale: 0.84; }           /* while clicking */
+
+.landing-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  /* A faint shadow so the white ring shows on the bright afternoon picture */
+  filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.5));
+}
+
+.landing-ring path {
+  fill: none;
+  stroke: var(--color-text-inverse);
+  stroke-width: 1.25px;
+}
+
+.landing-ring .base {
+  opacity: 0.45; /* the faint full circle underneath */
+}
+
+/* With a mouse, the ring replaces the normal pointer */
+@media (hover: hover) and (pointer: fine) {
+  .landing-art {
+    cursor: none;
+  }
+}
+
+/* ----------------------------------------------------------
+   The words. Desktop: one row of the 12-column grid. The greeting is
+   in columns 1 to 4, the description in columns 5 to 8.
+   "last baseline" lines up the bottoms of their last lines.
+   ---------------------------------------------------------- */
+.landing-intro {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--space-lg);
+  align-items: last baseline;
+  padding: var(--space-xl) var(--space-lg) 40px; /* 32 top, 24 sides, 40 bottom */
+}
+
+/* text-box trims the empty space above the capitals and below the
+   letters, so the spacing matches Figma exactly */
+.landing-greeting,
+.landing-description {
+  line-height: normal;
+  text-box: trim-both cap alphabetic;
+}
+
+/* Figma style: Heading/Intro/Desktop. 70px at 1440 wide. On narrower
+   windows it shrinks with the columns, so it stays on one line:
+   (one third of the window - 32px) is the width of columns 1 to 4,
+   and 70px fills 448px of it. */
+.landing-greeting {
+  grid-column: 1 / span 4;
+  font-family: var(--font-logo);
+  font-size: min(70px, calc((100vw / 3 - 32px) * 70 / 448));
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* Figma style: Body/Intro/Desktop */
+.landing-description {
+  grid-column: 5 / span 4;
+  font-size: 18px;
+}
+
+/* The page control. Each button is a 30 x 44px tap area with a short
+   line inside (::before). The current picture's line is solid. */
+.landing-pages {
+  display: flex;
+  margin-left: -3px; /* lines up the first line with the text */
+}
+
+.landing-pages button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 44px;
+}
+
+.landing-pages button::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-text);
+  opacity: 0.3;
+  transition: opacity 0.4s;
+}
+
+.landing-pages button[aria-pressed="true"]::before {
+  opacity: 1;
+}
+
+/* Desktop has no page control in Figma (the ring does that job), so
+   it's hidden, but still there for the Tab key. When a button in it
+   gets focus, it appears under the description. */
+.landing-pages:not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.landing-pages:focus-within {
+  grid-column: 5 / span 4;
+  grid-row: 2;
+  margin-top: 6px;
+}
+
+/* Less motion: no slide, no crossfade, no shrinking ring */
+@media (prefers-reduced-motion: reduce) {
+  .landing,
+  .landing-shown .landing,
+  body > main,
+  body > footer,
+  .landing-art,
+  .landing-art img,
+  .landing-ring {
+    transition: none;
+  }
+}
+
+/* ----------------------------------------------------------
+   Landing on mobile (Figma: Home / Landing / Mobile)
+   ---------------------------------------------------------- */
+@media (max-width: 767px) {
+  .landing {
+    gap: var(--space-xs);   /* 4px between the art and the words */
+    padding-bottom: 18px;
+  }
+
+  /* Figma moves the picture 58px right of centre on phones,
+     so more of the chair shows */
+  .landing-art img {
+    object-position: calc(50% + 58px) 50%;
+  }
+
+  .landing-art::after {
+    height: 190px;
+  }
+
+  /* The words stack: greeting, description, then the page control */
+  .landing-intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding: 0 20px;
+  }
+
+  /* The same scrollbar padding as desktop, with the 20px phone margin */
+  .landing-shown .site-header,
+  .landing-shown .landing-intro {
+    padding-right: calc(20px + var(--scrollbar, 0px));
+  }
+
+  /* Figma style: Heading/Intro/Mobile. 54px at 390 wide, smaller on
+     narrower phones so it stays on one line. */
+  .landing-greeting {
+    font-size: min(54px, 13.85vw);
+  }
+
+  .landing-description {
+    font-size: 16px;
+    text-box: normal; /* no trimming here, as in Figma */
+  }
+
+  /* Always visible on phones. Figma has 6px above it, not 24px. */
+  .landing-pages,
+  .landing-pages:not(:focus-within) {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    margin-top: calc(6px - var(--space-lg));
+  }
+}

@@ -38,6 +38,15 @@ window.addEventListener("click", (event) => {
   setOpen(false);
 }, true);
 
+// James Yap on any page except the home page: leave a note, so the home
+// page knows to pull the landing down from above (see Landing.astro).
+// sessionStorage = a small notebook the browser keeps for this tab.
+// On the home page itself, landing.js handles the click instead.
+const logoLink = header.querySelector(".logo a, a.logo");
+logoLink.addEventListener("click", () => {
+  if (!document.getElementById("landing")) sessionStorage.setItem("pullLanding", "1");
+});
+
 // 3. Escape closes the panel.
 // "keydown" runs each time any key is pressed anywhere on the page.
 document.addEventListener("keydown", (event) => {

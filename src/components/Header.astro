@@ -36,7 +36,7 @@ const currentValue = isCaseStudy ? 'true' : 'page';
     <!-- nav holds the links for moving around the site.
          "undefined" means "leave aria-current off this link". -->
     <nav class="header-links" aria-label="Main">
-      <a href="/" aria-current={currentTab === 'Design' ? currentValue : undefined}>Design</a>
+      <a href="/design" aria-current={currentTab === 'Design' ? currentValue : undefined}>Design</a>
       <a href="/illustration" aria-current={currentTab === 'Illustration' ? currentValue : undefined}>Illustration</a>
 
       <!-- Opens and closes the info panel (see src/scripts/script.js).

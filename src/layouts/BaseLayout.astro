@@ -18,14 +18,15 @@ interface Props {
   title: string;                          // the text on the browser tab
   currentTab?: 'Design' | 'Illustration'; // which tab to highlight, if any
   isCaseStudy?: boolean;                  // add this on case study pages
+  htmlClass?: string;                     // a class for the <html> tag (the home page uses it)
 }
 
 // Read the settings. isCaseStudy is false unless the page says otherwise.
-const { title, currentTab, isCaseStudy = false } = Astro.props;
+const { title, currentTab, isCaseStudy = false, htmlClass } = Astro.props;
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class={htmlClass}>
 
   <!-- HEAD: information about the page. Visitors don't see this part. -->
   <head>

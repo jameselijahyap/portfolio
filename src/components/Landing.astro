@@ -1,0 +1,118 @@
+---
+// LANDING: the full-screen welcome shown first at "/".
+// It sits on top of the Design page. Scrolling pushes it up and brings
+// Design in from below. src/scripts/landing.js does all the moving.
+
+// getImage makes the small, fast versions of each picture (AVIF and WebP)
+import { getImage } from 'astro:assets';
+
+// The four pictures, from afternoon to night (Figma: 4pm, 6pm, 8pm, 10pm)
+import room1 from '../assets/landing/room-web-1.png';
+import room2 from '../assets/landing/room-web-2.png';
+import room3 from '../assets/landing/room-web-3.png';
+import room4 from '../assets/landing/room-web-4.png';
+
+// Widths to make, in pixels. The largest is the original (2388), so no
+// version is ever bigger than your file.
+const widths = [640, 960, 1280, 1600, 1920, 2388];
+
+// How wide the picture is drawn (explained where it's used, below)
+const sizes = '(max-aspect-ratio: 13/10) 130vh, 100vw';
+
+// For each picture, make an AVIF set and a WebP set.
+// "await" = wait for Astro to finish making them before carrying on.
+// "map" = do the same thing to every item in a list.
+const pictures = await Promise.all(
+  [room1, room2, room3, room4].map(async (room, index) => {
+    const avif = await getImage({ src: room, widths, format: 'avif' });
+    const webp = await getImage({ src: room, widths, format: 'webp' });
+    return {
+      hour: ['4 pm', '6 pm', '8 pm', '10 pm'][index],
+      avif: avif.srcSet.attribute, // the list of sizes, for srcset
+      webp: webp.srcSet.attribute,
+      fallback: webp.src,          // for very old browsers
+      width: room.width,
+      height: room.height,
+    };
+  })
+);
+
+// Only picture 1 loads straight away. The others keep their addresses in
+// data-srcset (stored, not loaded) until landing.js says picture 1 is done.
+const load = (index: number, attribute: 'srcset' | 'src', value: string) =>
+  index === 0 ? { [attribute]: value } : { [`data-${attribute}`]: value };
+---
+
+<!-- Runs straight away, before the page is drawn. It measures the
+     scrollbar (see style.css section 11). And if you just clicked
+     James Yap on another page (script.js leaves a note in sessionStorage),
+     start with Design showing, so landing.js can pull the landing down.
+     Skipped for visitors who ask for less motion: they see it at once.
+     is:inline = put this script here as it is, without bundling it. -->
+<script is:inline>
+  // Measure how wide a scrollbar is on this device (0 if it floats), and
+  // save it as --scrollbar for style.css. A hidden box that always
+  // scrolls: its outer width minus its inner width is the scrollbar.
+  const probe = document.createElement("div");
+  probe.style.cssText = "position:absolute;top:-999px;width:100px;overflow-y:scroll";
+  document.body.append(probe);
+  document.documentElement.style.setProperty("--scrollbar", probe.offsetWidth - probe.clientWidth + "px");
+  probe.remove();
+
+  if (sessionStorage.getItem("pullLanding")) {
+    sessionStorage.removeItem("pullLanding");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.replace("landing-shown", "landing-arriving");
+    }
+  }
+</script>
+
+<!-- id="landing" lets landing.js find it -->
+<section class="landing" id="landing" aria-label="Welcome">
+
+  <!-- THE ART. role="img" + aria-label: screen readers hear one
+       description, instead of four pictures. -->
+  <div class="landing-art" data-hour="0" role="img"
+       aria-label="An illustrated bedroom studio with a desk, chair and sofa">
+
+    <!-- One <picture> per time of day. picture lets the browser choose
+         AVIF (smallest) or WebP. class="on" marks the picture showing now.
+         sizes = how wide the picture is drawn, so the browser picks a sharp
+         enough file. On tall screens (phones) the sides are cropped off, so
+         it's drawn about 1.3 times the window height. Otherwise, the full
+         width of the window. -->
+    {pictures.map((picture, index) => (
+      <picture>
+        <source type="image/avif" sizes={sizes} {...load(index, 'srcset', picture.avif)} />
+        <source type="image/webp" sizes={sizes} {...load(index, 'srcset', picture.webp)} />
+        <img class={index === 0 ? 'on' : undefined} alt=""
+             width={picture.width} height={picture.height}
+             decoding="async"
+             fetchpriority={index === 0 ? 'high' : 'low'}
+             {...load(index, 'src', picture.fallback)} />
+      </picture>
+    ))}
+
+    <!-- The ring that replaces the mouse pointer over the art (desktop).
+         landing.js draws its four quarters. aria-hidden: screen readers skip it. -->
+    <div class="landing-ring" aria-hidden="true"></div>
+  </div>
+
+  <!-- THE WORDS -->
+  <div class="landing-intro">
+    <p class="landing-greeting">Hey, I’m James.</p>
+    <p class="landing-description">Chinese-Filipino designer / artist creating beautiful visual systems and stories with resonant narratives</p>
+
+    <!-- Page control: four short lines, one per picture. Visible on phones;
+         on desktop it appears when you reach it with the Tab key.
+         aria-pressed = is this the picture showing now? -->
+    <div class="landing-pages" role="group" aria-label="Time of day">
+      {pictures.map((picture, index) => (
+        <button type="button" aria-label={picture.hour}
+                aria-pressed={index === 0 ? 'true' : 'false'}></button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script src="../scripts/landing.js"></script>

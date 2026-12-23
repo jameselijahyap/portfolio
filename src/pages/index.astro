@@ -1,75 +1,16 @@
 ---
-// HOME: DESIGN. Web address: /
-// The header, footer and <head> come from BaseLayout.astro.
+// HOME. Web address: /
+// The landing screen, sitting on top of the Design page.
+// Scrolling down pushes the landing up and brings Design in.
+// The landing is in src/components/Landing.astro, the cards in DesignGrid.astro.
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-// Astro's image component, and how wide images appear on the page
-import { Image } from 'astro:assets';
-import { half } from '../image-sizes.js';
-
-// The images on this page. Each one gets a short name to use below.
-import disneyHero from '../assets/work/disney-brand-partnerships/disney-hero.jpg';
+import Landing from '../components/Landing.astro';
+import DesignGrid from '../components/DesignGrid.astro';
 ---
 
-<BaseLayout title="James Yap – Visual designer and artist" currentTab="Design">
-
-  <!-- MAIN: the work grid. Each article is one project card. -->
-  <main class="work-grid">
-
-    <!-- Column 1 (left) -->
-    <div>
-      <article>
-        <!-- Wrapping the card in a link makes all of it clickable -->
-        <a href="/work/link-in-bio">
-          <!-- video plays a thumbnail that moves.
-               autoplay muted loop playsinline = starts by itself, silent, on repeat, in place
-               poster = the still image shown while the video loads
-               aria-label = a description for screen readers
-               class = the card shape, set in src/styles/style.css section 6 -->
-          <video class="ratio-4-3" autoplay muted loop playsinline
-                 poster="/videos/link-in-bio/link-in-bio-cover.jpg"
-                 src="/videos/link-in-bio/link-in-bio-cover.mp4"
-                 aria-label="Scrolling wall of Link in Bio templates"></video>
-          <h2>Link in Bio</h2>
-        </a>
-      </article>
-
-      <article>
-        <a href="/work/apple-music-podcasts">
-          <video class="ratio-2-1" autoplay muted loop playsinline
-                 poster="/videos/apple-music-podcasts/apple-music-cover.jpg"
-                 src="/videos/apple-music-podcasts/apple-music-cover.mp4"
-                 aria-label="Canva and Apple Music promotional video"></video>
-          <h2>Canva x Apple Music &amp; Apple Podcasts</h2>
-        </a>
-      </article>
-    </div>
-
-    <!-- Column 2 (right) -->
-    <div>
-      <article>
-        <a href="/work/disney-brand-partnerships">
-          <!-- Image shows a picture, in the best size for the screen.
-               alt describes it for screen readers.
-               sizes = how wide it appears (see src/image-sizes.js).
-               priority = load it straight away. -->
-          <Image class="ratio-16-9" src={disneyHero} sizes={half} priority
-                 alt="Person browsing Disney templates in Canva on a laptop" />
-          <h2>Disney Brand Partnerships</h2>
-        </a>
-      </article>
-
-      <article>
-        <a href="/work/pinterest-predicts">
-          <video class="ratio-16-9" autoplay muted loop playsinline
-                 poster="/videos/pinterest-predicts/pinterest-predicts-hero.webp"
-                 src="/videos/pinterest-predicts/pinterest-predicts-hero.mp4"
-                 aria-label="Pinterest Predicts 2025 logo surrounded by Canva templates"></video>
-          <h2>Pinterest Predicts</h2>
-        </a>
-      </article>
-    </div>
-
-  </main>
-
+<!-- htmlClass="landing-shown": tells style.css the landing is showing,
+     from the very first moment, before any script runs -->
+<BaseLayout title="James Yap – Visual designer and artist" currentTab="Design" htmlClass="landing-shown">
+  <Landing />
+  <DesignGrid waitForLanding />
 </BaseLayout>

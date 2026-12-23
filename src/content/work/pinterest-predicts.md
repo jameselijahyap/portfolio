@@ -34,7 +34,7 @@ gallery:
       - image: ../../assets/work/pinterest-predicts/pinterest-predicts-rococo-revival-thumbnail.webp
         description: "Rococo Revival template collection with ornate invitations and a menu"
 
-  # Row 4: one image, one video (swipe on phones)
+  # Row 4: one image, one video (on phones, two full-width rows)
   - row:
       - image: ../../assets/work/pinterest-predicts/pinterest-predicts-wedding-pinterest-pin.webp
         description: "Pink Pinterest Pin template titled 3 Tips for an Epic 30 and Flirty Party"
@@ -43,7 +43,6 @@ gallery:
         width: 1080
         height: 1620
         description: "Wedding Instagram story template"
-    swipe: true
 
   # Row 5: photobook video
   - row:

@@ -459,6 +459,8 @@ article video {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-small);
   color: var(--color-text);
+  font-size: 16px;     /* Figma style: Body/Regular */
+  line-height: normal; /* Arial's own line spacing, as in Figma */
   text-decoration: none;
 }
 

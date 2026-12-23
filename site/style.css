@@ -25,11 +25,12 @@
 
   /* Fonts. The browser tries each name from left to right and
      uses the first one it can find. The last one is a catch-all. */
-  /* Both fonts come from your Adobe Fonts web project, linked in
-     each page's <head>. The first name in each list is what the
-     project calls the font. The second is the installed copy on your
-     computer. The rest are backups if the project fails to load. */
-  --font-body: "arial-nova", "Arial Nova", Arial, sans-serif;
+  /* Body text uses plain Arial, which is already on almost every
+     computer and phone, so nothing needs to load.
+     Plantin comes from your Adobe Fonts web project, linked in each
+     page's <head>. "plantin" is what the project calls it, "Plantin MT Pro"
+     is the copy installed on your computer, and Georgia is the backup. */
+  --font-body: Arial, "Helvetica Neue", Helvetica, sans-serif;
   --font-logo: "plantin", "Plantin MT Pro", Georgia, serif; /* your name and case study titles */
 }
 
@@ -174,7 +175,7 @@ header > p {
   grid-column: 5 / span 4;
 }
 
-/* Info / Close: columns 10 to 12, pushed to the right edge */
+/* Info button: columns 10 to 12, pushed to the right edge */
 header > button {
   grid-column: 10 / span 3;
   justify-self: end; /* right-align, and only as wide as its text */

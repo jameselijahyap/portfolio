@@ -1,6 +1,6 @@
 ---
 // HEADER: the thin bar fixed to the top of every page.
-// James Yap on the left. Design, Illustration and Info on the right.
+// James Yap on the left (JY on phones). Design, Illustration and Info on the right.
 // Info opens the About / Work / Contact panel underneath.
 // Edit your bio, work history and contact links here, and every page updates.
 
@@ -11,11 +11,9 @@ interface Props {
 }
 const { currentTab, isCaseStudy = false } = Astro.props;
 
-// aria-current tells screen readers where we are, and style.css uses it to
-// make that link black. "page" = this exact page. "true" = the section this
-// page belongs to, used on case studies (they show Design as current, but
-// Design still links back to the Design page).
-const currentValue = isCaseStudy ? 'true' : 'page';
+// aria-current="page" tells screen readers which page we're on, and style.css
+// uses it to make that link black. Case studies don't pass in a currentTab,
+// so no link is black there.
 ---
 
 <header class="site-header">
@@ -27,17 +25,20 @@ const currentValue = isCaseStudy ? 'true' : 'page';
     <!-- Your name, linking to the home page.
          Read the code below as: is this a case study? Then a plain link,
          because the project title is the h1 (main heading) there.
-         Otherwise your name is the h1. -->
+         Otherwise your name is the h1.
+         Both versions of the name are here, and style.css shows one:
+         logo-full on desktop, logo-short on phones.
+         aria-label makes screen readers always say "James Yap". -->
     {isCaseStudy
-      ? <a class="logo" href="/">James Yap</a>
-      : <h1 class="logo"><a href="/">James Yap</a></h1>
+      ? <a class="logo" href="/" aria-label="James Yap"><span class="logo-full">James Yap</span><span class="logo-short">JY</span></a>
+      : <h1 class="logo"><a href="/" aria-label="James Yap"><span class="logo-full">James Yap</span><span class="logo-short">JY</span></a></h1>
     }
 
     <!-- nav holds the links for moving around the site.
          "undefined" means "leave aria-current off this link". -->
     <nav class="header-links" aria-label="Main">
-      <a href="/design" aria-current={currentTab === 'Design' ? currentValue : undefined}>Design</a>
-      <a href="/illustration" aria-current={currentTab === 'Illustration' ? currentValue : undefined}>Illustration</a>
+      <a href="/design" aria-current={currentTab === 'Design' ? 'page' : undefined}>Design</a>
+      <a href="/illustration" aria-current={currentTab === 'Illustration' ? 'page' : undefined}>Illustration</a>
 
       <!-- Opens and closes the info panel (see src/scripts/script.js).
            aria-expanded = is the panel open? Starts as "false".

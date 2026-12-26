@@ -159,6 +159,11 @@ footer {
   text-transform: uppercase; /* JAMES YAP */
 }
 
+/* The short name, JY, is only for phones (see the mobile section) */
+.logo-short {
+  display: none;
+}
+
 /* The three links: spread across columns 10 to 12, as in Figma.
    space-between puts Design on the left, Info on the right edge. */
 .header-links {
@@ -188,8 +193,12 @@ a.logo,
   text-decoration: none;
 }
 
-/* The current page is black. So is Info while the panel is open. */
-.header-links a[aria-current],
+/* Only one link is black at a time: Info while the panel is open,
+   otherwise the current page.
+   Read the first line as: "links that do not have an open Info button".
+   ":where" keeps this rule no stronger than the others, so the white
+   text on the landing picture still wins. */
+.header-links:where(:not(:has(button[aria-expanded="true"]))) a[aria-current],
 .header-links button[aria-expanded="true"] {
   color: var(--color-text);
 }
@@ -393,7 +402,7 @@ article video {
 /* Page title. Figma style: Heading/Large/Desktop */
 .case-study h1 {
   font-family: var(--font-logo);
-  font-size: 48px;
+  font-size: 40px;
   font-weight: 300;     /* 300 = Light */
   line-height: normal;  /* the font's own line spacing */
 }
@@ -406,6 +415,29 @@ article video {
 
 .intro h1 {
   grid-column: 1 / span 4; /* start at column 1, 4 columns wide */
+}
+
+/* Breathing room below the intro and any text block further down the page
+   (both use "intro"). This 24px plus the normal 24px gap makes 48px before
+   the next image. Phones use a little less (see the mobile section). */
+.intro {
+  padding-bottom: var(--space-lg);
+}
+
+/* Desktop only: line up the top of the title's capitals with the top of
+   the summary's capitals. "text-box" is Figma's "Cap height to baseline":
+   it trims the empty space above the capitals and below the last line.
+   The summary only needs its top trimmed ("trim-start").
+   "h1 + .summary" means "the summary right after the title", so text
+   further down the page isn't affected. */
+@media (min-width: 768px) {
+  .intro h1 {
+    text-box: trim-both cap alphabetic;
+  }
+
+  .intro h1 + .summary > p:first-child {
+    text-box: trim-start cap alphabetic;
+  }
 }
 
 /* Grey boxes on the right */
@@ -723,14 +755,22 @@ html.lightbox-open {
   }
 
   .header-links {
-    display: contents;
-    font-size: 15px; /* Figma style: Nav/Link/Mobile */
+    display: contents; /* text stays 16px, the same as desktop (Body/Regular) */
     line-height: 20px;
   }
 
   .logo {
     font-size: 16px; /* Figma style: Nav/Logotype/Mobile */
     line-height: 20px;
+  }
+
+  /* Swap JAMES YAP for JY to save space */
+  .logo-full {
+    display: none;
+  }
+
+  .logo-short {
+    display: inline;
   }
 
   /* Info panel: the three sections stack, 24px apart */
@@ -787,6 +827,11 @@ html.lightbox-open {
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-lg);
+  }
+
+  /* 16px plus the normal 24px gap makes 40px below text on phones */
+  .intro {
+    padding-bottom: var(--space-md);
   }
 
   .row img,

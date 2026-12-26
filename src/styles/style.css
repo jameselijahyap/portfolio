@@ -106,11 +106,6 @@ button {
   cursor: pointer; /* shows the hand when you hover */
 }
 
-/* Copyright line */
-footer {
-  text-transform: uppercase;
-}
-
 /* ==========================================================
    5. HEADER
    A thin white bar fixed to the top of the screen. The Info panel
@@ -537,11 +532,10 @@ article video {
 }
 
 /* ==========================================================
-   8. FOOTER LAYOUT
+   8. FOOTER
+   The footer's styles are inside src/components/Footer.astro. The
+   "body > footer" rules in section 11 move it with the landing screen.
    ========================================================== */
-footer {
-  text-align: center;
-}
 
 /* ==========================================================
    9. LIGHTBOX

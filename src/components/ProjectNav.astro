@@ -1,0 +1,100 @@
+---
+// The row at the end of each design case study: View all projects + Next.
+// It works out the current project from the page address, so there is
+// nothing to fill in on each page. Just write <ProjectNav />.
+import { nextProject } from "../data/projects";
+
+const slug = Astro.url.pathname.replace(/\/$/, "").replace(/\.html$/, "").split("/").pop()!;
+const next = nextProject(slug);
+---
+
+<nav class="project-nav" aria-label="Projects">
+  <a class="view-all" href="/design">
+    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12H1.1M10.6 2.5L1.1 12L10.6 21.5"></path></svg>
+    <span class="slide label">View all projects</span>
+  </a>
+
+  <a class="next" href={`/work/${next.slug}`}>
+    <span class="slide">
+      <span class="label">Next</span>
+      <span class="title">{next.title}</span>
+    </span>
+    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12H22.9M13.4 2.5L22.9 12L13.4 21.5"></path></svg>
+  </a>
+</nav>
+
+<style>
+  .project-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2xl);
+    /* .case-study already leaves a 24px gap, so this makes 96px in total */
+    margin-top: calc(var(--space-4xl) - var(--space-lg));
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  a {
+    position: relative;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .label {
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+  }
+
+  .view-all { flex: none; }
+  .next .label { margin-right: var(--space-sm); }
+  .next { text-align: right; }
+
+  .arrow {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  /* DESKTOP: the arrow is hidden at the edge. On hover the text slides
+     32px (24px arrow + 8px gap) and the arrow appears in the space. */
+  @media (width >= 768px) {
+    .slide {
+      display: inline-block;
+      transition: transform 0.3s ease-out, color 0.15s;
+    }
+    .arrow {
+      position: absolute;
+      top: 2px;
+      opacity: 0;
+      transition: transform 0.3s ease-out, opacity 0.2s;
+    }
+    .view-all .arrow { left: 0; transform: translateX(-12px); }
+    .next .arrow { right: 0; transform: translateX(12px); }
+
+    a:is(:hover, :focus-visible) .arrow { opacity: 1; transform: none; }
+    .view-all:is(:hover, :focus-visible) .slide { transform: translateX(32px); color: var(--color-text); }
+    .next:is(:hover, :focus-visible) .slide { transform: translateX(-32px); }
+  }
+
+  /* MOBILE: no View all projects. Next sits above the title and the
+     arrow always shows, because phones have no hover. */
+  @media (width < 768px) {
+    .project-nav {
+      margin-top: var(--space-lg);
+      font-size: 18px;
+      line-height: 21px;
+    }
+    .view-all { display: none; }
+    /* 48px between this row and the footer on phones, instead of 96px */
+    :global(.case-study:has(.project-nav)) { padding-bottom: var(--space-2xl); }
+    .next { display: flex; align-items: flex-end; gap: var(--space-sm); text-align: left; }
+    .next .label { display: block; margin: 0 0 var(--space-sm); }
+    .arrow { flex: none; width: 20px; height: 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide, .arrow { transition: none; }
+  }
+</style>

@@ -7,6 +7,9 @@
 import { Image } from 'astro:assets';
 import { half } from '../image-sizes.js';
 
+// The one list of projects. orderOf("slug") gives a project's place in it.
+import { orderOf } from '../data/projects';
+
 // The images on this page. Each one gets a short name to use below.
 import disneyHero from '../assets/work/disney-brand-partnerships/disney-hero.jpg';
 import documentComponentsCover from '../assets/work/document-components/doc-components-thumbnail.webp';
@@ -27,14 +30,14 @@ const videoSource = (address: string) =>
 ---
 
 <!-- MAIN: the work grid. Each article is one project card.
-     style="order: N" = the card's place on phones, where the two columns
-     become one list (from the Mobile frame in Figma). On desktop the
-     numbers go up within each column, so they change nothing there. -->
+     orderOf("slug") = the card's place on phones, where the two columns
+     become one list. The order comes from src/data/projects.ts. On desktop
+     the numbers go up within each column, so they change nothing there. -->
 <main class="work-grid">
 
   <!-- Column 1 (left) -->
   <div>
-    <article style="order: 1">
+    <article style={`order: ${orderOf("link-in-bio")}`}>
       <!-- Wrapping the card in a link makes all of it clickable -->
       <a href="/work/link-in-bio">
         <!-- video plays a thumbnail that moves.
@@ -50,7 +53,7 @@ const videoSource = (address: string) =>
       </a>
     </article>
 
-    <article style="order: 3">
+    <article style={`order: ${orderOf("peppa-pig")}`}>
       <a href="/work/peppa-pig">
         <video class="ratio-16-9" autoplay muted loop playsinline
                poster="/videos/peppa-pig/peppa-pig-hero.jpg"
@@ -60,7 +63,7 @@ const videoSource = (address: string) =>
       </a>
     </article>
 
-    <article style="order: 6">
+    <article style={`order: ${orderOf("pinterest-predicts")}`}>
       <a href="/work/pinterest-predicts">
         <video class="ratio-16-9" autoplay muted loop playsinline
                poster="/videos/pinterest-predicts/pinterest-predicts-hero.webp"
@@ -73,7 +76,7 @@ const videoSource = (address: string) =>
 
   <!-- Column 2 (right) -->
   <div>
-    <article style="order: 2">
+    <article style={`order: ${orderOf("document-components")}`}>
       <a href="/work/document-components">
         <!-- Image shows a picture, in the best size for the screen.
              alt describes it for screen readers.
@@ -86,7 +89,7 @@ const videoSource = (address: string) =>
       </a>
     </article>
 
-    <article style="order: 4">
+    <article style={`order: ${orderOf("disney-brand-partnerships")}`}>
       <a href="/work/disney-brand-partnerships">
         <Image class="ratio-16-9" src={disneyHero} sizes={half} priority={!waitForLanding}
                alt="Person browsing Disney templates in Canva on a laptop" />
@@ -94,7 +97,7 @@ const videoSource = (address: string) =>
       </a>
     </article>
 
-    <article style="order: 5">
+    <article style={`order: ${orderOf("apple-music-podcasts")}`}>
       <a href="/work/apple-music-podcasts">
         <video class="ratio-2-1" autoplay muted loop playsinline
                poster="/videos/apple-music-podcasts/apple-music-cover.jpg"

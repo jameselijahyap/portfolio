@@ -1,4 +1,103 @@
-<!-- FOOTER: the line at the bottom of every page -->
-<footer>
-  <p>James Yap © 2026</p>
+---
+// The footer on every page.
+// The code between the --- lines runs when the site is built, not in the
+// visitor's browser. So "now" is the moment you published this version.
+const now = new Date();
+const manila = { timeZone: "Asia/Manila" };
+const lastUpdated = now.toLocaleDateString("en-US", { dateStyle: "long", ...manila }); // December 26, 2026
+const machineDate = now.toLocaleDateString("en-CA", manila); // 2026-12-26, for search engines
+---
+
+<footer class="site-footer grid-12">
+  <div class="contact">
+    <p class="label">Let’s work together</p>
+    <a href="mailto:vellumed@gmail.com">vellumed@gmail.com</a>
+    <a href="https://www.linkedin.com/in/james-yap-5ab974212/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+
+  <div class="updated">
+    <p class="label">Last updated</p>
+    <p><time datetime={machineDate}>{lastUpdated}</time></p>
+    <p>Built with Astro</p>
+  </div>
+
+  <button class="back-to-top" type="button">
+    Back to top
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 13.5L10 6.5L17 13.5"></path></svg>
+  </button>
 </footer>
+
+<script>
+  document.querySelector(".back-to-top")?.addEventListener("click", () => {
+    const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: lessMotion ? "instant" : "smooth" });
+  });
+</script>
+
+<style>
+  .site-footer {
+    text-align: left;
+    text-transform: none;
+    line-height: 18px;
+  }
+
+  .contact, .updated {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+  }
+  .contact { grid-column: 1 / span 4; }
+  .updated { grid-column: 5 / span 4; }
+
+  p { margin: 0; }
+  .label { color: var(--color-text-muted); }
+
+  a { color: var(--color-text); text-decoration: none; }
+
+  .back-to-top {
+    position: relative;
+    grid-column: 10 / span 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+    color: var(--color-text);
+    transition: transform 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  /* An invisible 4px strip under the box, so it doesn't flicker when
+     the pointer sits on its bottom edge as the box lifts. */
+  .back-to-top::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 4px;
+  }
+  .back-to-top svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    transition: transform 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  @media (hover: hover) {
+    a:hover { text-decoration: underline; }
+    /* The whole box lifts 4px, and the arrow moves 4px more */
+    .back-to-top:hover, .back-to-top:hover svg { transform: translateY(-4px); }
+  }
+  .back-to-top:focus-visible, .back-to-top:focus-visible svg { transform: translateY(-4px); }
+
+  @media (width < 768px) {
+    .site-footer { display: flex; flex-direction: column; gap: var(--space-xl); }
+    .back-to-top { order: -1; }
+    .contact { gap: var(--space-sm); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top, .back-to-top svg { transform: none !important; }
+  }
+</style>

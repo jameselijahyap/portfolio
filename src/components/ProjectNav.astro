@@ -87,7 +87,8 @@ const next = nextProject(slug);
       line-height: 21px;
     }
     .view-all { display: none; }
-    /* 48px between this row and the footer on phones, instead of 96px */
+    /* 48px under this row on phones, instead of 96px. The footer adds
+       32px of its own, so the gap to Back to top is 80px in total. */
     :global(.case-study:has(.project-nav)) { padding-bottom: var(--space-2xl); }
     .next { display: flex; align-items: flex-end; gap: var(--space-sm); text-align: left; }
     .next .label { display: block; margin: 0 0 var(--space-sm); }

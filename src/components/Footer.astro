@@ -92,7 +92,12 @@ const machineDate = now.toLocaleDateString("en-CA", manila); // 2026-12-26, for 
   .back-to-top:focus-visible, .back-to-top:focus-visible svg { transform: translateY(-4px); }
 
   @media (width < 768px) {
-    .site-footer { display: flex; flex-direction: column; gap: var(--space-xl); }
+    .site-footer {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+      padding-top: var(--space-xl); /* 32px extra space above Back to top */
+    }
     .back-to-top { order: -1; }
     .contact { gap: var(--space-sm); }
   }

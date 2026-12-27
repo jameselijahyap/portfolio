@@ -283,6 +283,14 @@ a.logo,
   text-decoration: none;
 }
 
+/* Hover: underline, the same as the contact links in the footer.
+   "hover: hover" means only devices with a mouse or trackpad. */
+@media (hover: hover) {
+  .info-columns a:hover {
+    text-decoration: underline;
+  }
+}
+
 /* The Close button is only for phones (see the mobile section) */
 .info-close {
   display: none;

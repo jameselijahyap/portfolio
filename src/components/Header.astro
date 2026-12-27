@@ -1,7 +1,8 @@
 ---
 // HEADER: the thin bar fixed to the top of every page.
 // James Yap on the left (JY on phones). Design, Illustration and Info on the right.
-// Info opens the About / Work / Contact panel underneath.
+// Info opens the About / Work / Contact panel: underneath the bar on desktop,
+// and over the whole screen on phones.
 // Edit your bio, work history and contact links here, and every page updates.
 
 // The settings passed in by BaseLayout.astro
@@ -73,6 +74,9 @@ const { currentTab, isCaseStudy = false } = Astro.props;
         <a href="https://www.instagram.com/jameshyap" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.linkedin.com/in/james-yap-5ab974212/" target="_blank" rel="noopener">LinkedIn</a>
       </section>
+
+      <!-- Only shows on phones, where the panel covers the whole screen -->
+      <button type="button" class="info-close">Close</button>
 
     </div>
   </div>

@@ -38,38 +38,58 @@ const videoSource = (address: string) =>
   <!-- Column 1 (left) -->
   <div>
     <article style={`order: ${orderOf("link-in-bio")}`}>
-      <!-- Wrapping the card in a link makes all of it clickable -->
+      <!-- Wrapping the card in a link makes all of it clickable.
+           Inside each link:
+           picture = a frame that crops the image or video when it grows
+           arrow = appears on hover. aria-hidden hides it from screen readers
+           title-text = the words that slide to make room for the arrow
+           The hover styles are at the bottom of this file. -->
       <a href="/work/link-in-bio">
         <!-- video plays a thumbnail that moves.
              autoplay muted loop playsinline = starts by itself, silent, on repeat, in place
              poster = the still image shown while the video loads
              aria-label = a description for screen readers
              class = the card shape, set in src/styles/style.css section 6 -->
-        <video class="ratio-4-3" autoplay muted loop playsinline
-               poster="/videos/link-in-bio/link-in-bio-cover.jpg"
-               {...videoSource('/videos/link-in-bio/link-in-bio-cover.mp4')}
-               aria-label="Scrolling wall of Link in Bio templates"></video>
-        <h2>Link in Bio</h2>
+        <div class="picture">
+          <video class="ratio-4-3" autoplay muted loop playsinline
+                 poster="/videos/link-in-bio/link-in-bio-cover.jpg"
+                 {...videoSource('/videos/link-in-bio/link-in-bio-cover.mp4')}
+                 aria-label="Scrolling wall of Link in Bio templates"></video>
+        </div>
+        <h2>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12H22.9M13.4 2.5L22.9 12L13.4 21.5"></path></svg>
+          <span class="title-text">Link in Bio</span>
+        </h2>
       </a>
     </article>
 
     <article style={`order: ${orderOf("peppa-pig")}`}>
       <a href="/work/peppa-pig">
-        <video class="ratio-16-9" autoplay muted loop playsinline
-               poster="/videos/peppa-pig/peppa-pig-hero.jpg"
-               {...videoSource('/videos/peppa-pig/peppa-pig-hero.mp4')}
-               aria-label="Peppa Pig invitation and party templates on a sky background"></video>
-        <h2>Canva x Peppa Pig</h2>
+        <div class="picture">
+          <video class="ratio-16-9" autoplay muted loop playsinline
+                 poster="/videos/peppa-pig/peppa-pig-hero.jpg"
+                 {...videoSource('/videos/peppa-pig/peppa-pig-hero.mp4')}
+                 aria-label="Peppa Pig invitation and party templates on a sky background"></video>
+        </div>
+        <h2>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12H22.9M13.4 2.5L22.9 12L13.4 21.5"></path></svg>
+          <span class="title-text">Canva x Peppa Pig</span>
+        </h2>
       </a>
     </article>
 
     <article style={`order: ${orderOf("pinterest-predicts")}`}>
       <a href="/work/pinterest-predicts">
-        <video class="ratio-16-9" autoplay muted loop playsinline
-               poster="/videos/pinterest-predicts/pinterest-predicts-hero.webp"
-               {...videoSource('/videos/pinterest-predicts/pinterest-predicts-hero.mp4')}
-               aria-label="Pinterest Predicts 2025 logo surrounded by Canva templates"></video>
-        <h2>Pinterest Predicts</h2>
+        <div class="picture">
+          <video class="ratio-16-9" autoplay muted loop playsinline
+                 poster="/videos/pinterest-predicts/pinterest-predicts-hero.webp"
+                 {...videoSource('/videos/pinterest-predicts/pinterest-predicts-hero.mp4')}
+                 aria-label="Pinterest Predicts 2025 logo surrounded by Canva templates"></video>
+        </div>
+        <h2>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12H22.9M13.4 2.5L22.9 12L13.4 21.5"></path></svg>
+          <span class="title-text">Pinterest Predicts</span>
+        </h2>
       </a>
     </article>
   </div>
@@ -83,29 +103,107 @@ const videoSource = (address: string) =>
              sizes = how wide it appears (see src/image-sizes.js).
              priority = load it straight away, except on the home page,
              where the landing picture goes first. -->
-        <Image class="ratio-16-9" src={documentComponentsCover} sizes={half} priority={!waitForLanding}
-               alt="Canva interface elements labelled as components, around a Create component button" />
-        <h2>Document Components</h2>
+        <div class="picture">
+          <Image class="ratio-16-9" src={documentComponentsCover} sizes={half} priority={!waitForLanding}
+                 alt="Canva interface elements labelled as components, around a Create component button" />
+        </div>
+        <h2>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12H22.9M13.4 2.5L22.9 12L13.4 21.5"></path></svg>
+          <span class="title-text">Document Components</span>
+        </h2>
       </a>
     </article>
 
     <article style={`order: ${orderOf("disney-brand-partnerships")}`}>
       <a href="/work/disney-brand-partnerships">
-        <Image class="ratio-16-9" src={disneyHero} sizes={half} priority={!waitForLanding}
-               alt="Person browsing Disney templates in Canva on a laptop" />
-        <h2>Disney Brand Partnerships</h2>
+        <div class="picture">
+          <Image class="ratio-16-9" src={disneyHero} sizes={half} priority={!waitForLanding}
+                 alt="Person browsing Disney templates in Canva on a laptop" />
+        </div>
+        <h2>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12H22.9M13.4 2.5L22.9 12L13.4 21.5"></path></svg>
+          <span class="title-text">Disney Brand Partnerships</span>
+        </h2>
       </a>
     </article>
 
     <article style={`order: ${orderOf("apple-music-podcasts")}`}>
       <a href="/work/apple-music-podcasts">
-        <video class="ratio-2-1" autoplay muted loop playsinline
-               poster="/videos/apple-music-podcasts/apple-music-cover.jpg"
-               {...videoSource('/videos/apple-music-podcasts/apple-music-cover.mp4')}
-               aria-label="Canva and Apple Music promotional video"></video>
-        <h2>Canva x Apple Music &amp; Apple Podcasts</h2>
+        <div class="picture">
+          <video class="ratio-2-1" autoplay muted loop playsinline
+                 poster="/videos/apple-music-podcasts/apple-music-cover.jpg"
+                 {...videoSource('/videos/apple-music-podcasts/apple-music-cover.mp4')}
+                 aria-label="Canva and Apple Music promotional video"></video>
+        </div>
+        <h2>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12H22.9M13.4 2.5L22.9 12L13.4 21.5"></path></svg>
+          <span class="title-text">Canva x Apple Music &amp; Apple Podcasts</span>
+        </h2>
       </a>
     </article>
   </div>
 
 </main>
+
+<!-- HOVER EFFECT. Styles written here only affect the cards in this file,
+     so the Illustration cards stay as they are. -->
+<style>
+  /* The picture's frame. It keeps its size and hides anything past its
+     edges, like "Clip content" in Figma. */
+  .picture { overflow: hidden; }
+
+  /* No arrow, unless the rules below switch it on */
+  .arrow { display: none; }
+
+  /* Only with a mouse or trackpad, on windows 768px or wider.
+     So nothing sticks after a tap on phones and tablets. */
+  @media (hover: hover) and (pointer: fine) and (width >= 768px) {
+    /* AT REST. The transitions live here, so they also play in reverse
+       when the mouse leaves.
+       :global() is needed because Astro's Image makes its own img tag. */
+    .picture > :global(*) {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    h2 { position: relative; } /* the arrow is placed inside this */
+
+    .title-text {
+      display: inline-block; /* transform doesn't work on plain inline text */
+      vertical-align: top;
+      max-width: calc(100% - 32px); /* leaves room to slide */
+      transition: transform 0.3s ease-out;
+    }
+
+    /* The same arrow as Next project: it waits 12px to the left, invisible */
+    .arrow {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+    }
+
+    /* ON HOVER, or when you reach the card with the Tab key.
+       32px = 24px arrow + 8px gap. */
+    a:is(:hover, :focus-visible) .picture > :global(*) { transform: scale(1.03); }
+    a:is(:hover, :focus-visible) .title-text { transform: translateX(32px); }
+    a:is(:hover, :focus-visible) .arrow { opacity: 1; transform: none; }
+  }
+
+  /* For visitors who ask their device for less motion: no zoom, and the
+     title and arrow change instantly instead of sliding. */
+  @media (prefers-reduced-motion: reduce) {
+    .picture > :global(*),
+    .title-text,
+    .arrow { transition: none; }
+
+    a:is(:hover, :focus-visible) .picture > :global(*) { transform: none; }
+  }
+</style>

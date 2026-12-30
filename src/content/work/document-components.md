@@ -27,10 +27,13 @@ gallery:
   # Text in the middle of the page
   - text: "We built the templates in sets as you would for a business where scalable design systems are invaluable. For example, I worked on collections for agency portfolios and for photography and lifestyle businesses. Components ranged from headers, footers, cards, testimonials, product cards, buttons, and many more."
 
-  # Row 3: red presentation
+  # Row 3: green presentation
   - row:
-      - image: ../../assets/work/document-components/doc-components-presentation-red.webp
-        description: "Red and cream presentation slides built from components, including a Creative Brief"
+      - video: doc-components-presentation-green.mp4
+        poster: doc-components-presentation-green.jpg
+        width: 1920
+        height: 1080
+        description: "Viewfinder photography presentation, moving through slides with green, blue and nature images"
 
   # Row 4: two videos, cropped to the same 2 / 3 shape as in Figma
   - row:
@@ -46,12 +49,25 @@ gallery:
         description: "Website sections marked as components: page header, title, subheading and testimonial"
     ratio: "2 / 3"
 
-  # Row 5: the Components panel in Canva
+  # Row 5: red presentation
+  - row:
+      - image: ../../assets/work/document-components/doc-components-presentation-red.webp
+        description: "Red and cream presentation slides built from components, including a Creative Brief"
+
+  # Row 6: purple website
+  - row:
+      - video: doc-components-website-purple.mp4
+        poster: doc-components-website-purple.jpg
+        width: 1920
+        height: 1080
+        description: "Elliot & Mater Law website in blue and purple, scrolling through its pages"
+
+  # Row 7: the Components panel in Canva
   - row:
       - image: ../../assets/work/document-components/doc-components-canva-interface.webp
         description: "Canva editor with the Components panel open beside an Elliot & Mater Law presentation"
 
-  # Row 6: one photo, one video, cropped to 3 / 4 as in Figma
+  # Row 8: one photo, one video, cropped to 3 / 4 as in Figma
   - row:
       - image: ../../assets/work/document-components/doc-components-component-menu.webp
         description: "Right-click menu on a content block, with Go to source, Reset instance and Detach"
@@ -62,7 +78,7 @@ gallery:
         description: "Instagram post template titled We're Hiring, Join Our Team"
     ratio: "3 / 4"
 
-  # Row 7: portfolio website scrolling
+  # Row 9: portfolio website scrolling
   - row:
       - video: doc-components-website-scroll.mp4
         poster: doc-components-website-scroll.jpg
@@ -70,7 +86,7 @@ gallery:
         height: 768
         description: "Portfolio website for a creative director, scrolling through its sections"
 
-  # Row 8: pink presentation
+  # Row 10: pink presentation
   - row:
       - image: ../../assets/work/document-components/doc-components-presentation-pink.webp
         description: "Pink and purple presentation slides with section headings and a 135% revenue figure"

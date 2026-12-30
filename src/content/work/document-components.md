@@ -65,7 +65,7 @@ gallery:
   # Row 7: the Components panel in Canva
   - row:
       - image: ../../assets/work/document-components/doc-components-canva-interface.webp
-        description: "Canva editor with the Components panel open beside an Elliot & Mater Law presentation"
+        description: "Canva editor with the Components panel open beside a blue company website design"
 
   # Row 8: one photo, one video, cropped to 3 / 4 as in Figma
   - row:

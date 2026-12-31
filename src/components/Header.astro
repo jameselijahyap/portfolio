@@ -1,7 +1,7 @@
 ---
 // HEADER: the thin bar fixed to the top of every page.
 // James Yap on the left (JY on phones). Design, Illustration and Info on the right.
-// Info opens the About / Work / Contact panel: underneath the bar on desktop,
+// Info opens the About / Experience / Contact panel: underneath the bar on desktop,
 // and over the whole screen on phones.
 // Edit your bio, work history and contact links here, and every page updates.
 
@@ -60,10 +60,12 @@ const { currentTab, isCaseStudy = false } = Astro.props;
       </section>
 
       <section class="info-work">
-        <h2>Work</h2>
-        <p>Canva<br>2021 - 2026</p>
-        <p>Cocomilk Studio<br>2020</p>
-        <p>And A Half Design Studio<br>2019</p>
+        <h2>Experience</h2>
+        <!-- One paragraph per job: company link, job role, then the years
+             on a new line (br = new line) -->
+        <p><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a>, Graphic Designer<br>2021 - 2026</p>
+        <p><a href="https://www.cocomilkstudio.com/" target="_blank" rel="noopener">Cocomilk Studio</a>, Graphic Design Intern<br>2020</p>
+        <p><a href="https://and-a-half.ph/" target="_blank" rel="noopener">And A Half Design Studio</a>, Graphic Design Intern<br>2019</p>
       </section>
 
       <section class="info-contact">

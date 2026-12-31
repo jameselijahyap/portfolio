@@ -376,13 +376,16 @@ article video {
 }
 
 /* Same text style as project titles (h2) */
-.card-title,
-.card-description {
+.card-title {
   font-size: 20px;
   line-height: 24px;
 }
 
+/* Subheading under a card's title. Figma style: Body/Regular.
+   The same size on desktop and phones. */
 .card-description {
+  font-size: 16px;
+  line-height: 19px;
   color: var(--color-text-muted);
 }
 
@@ -736,8 +739,7 @@ html.lightbox-open {
     line-height: 22px;
   }
 
-  .card-title,
-  .card-description {
+  .card-title {
     font-size: 18px;
     line-height: 22px;
   }

@@ -877,7 +877,7 @@ html.lightbox-open {
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-2xl);
-    padding-bottom: var(--space-xl);
+    padding-bottom: var(--space-2xl); /* 48px above the footer */
   }
 
   .work-grid > div {
@@ -890,7 +890,7 @@ html.lightbox-open {
   /* Case study: the intro and the gallery rows stack. The intro goes
      in the order of the HTML: title, summary, then the grey boxes. */
   .case-study {
-    padding-bottom: var(--space-xl);
+    padding-bottom: var(--space-2xl); /* 48px above the footer */
   }
 
   .case-study h1 {

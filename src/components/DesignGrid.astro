@@ -41,8 +41,7 @@ const videoSource = (address: string) =>
       <!-- Wrapping the card in a link makes all of it clickable.
            Inside each link:
            picture = a frame that crops the image or video when it grows
-           arrow = appears on hover. aria-hidden hides it from screen readers
-           title-text = the words that slide to make room for the arrow
+           h2 = the title, which is underlined on hover
            The hover styles are at the bottom of this file. -->
       <a href="/work/link-in-bio">
         <!-- video plays a thumbnail that moves.
@@ -56,10 +55,7 @@ const videoSource = (address: string) =>
                  {...videoSource('/videos/link-in-bio/link-in-bio-cover.mp4')}
                  aria-label="Scrolling wall of Link in Bio templates"></video>
         </div>
-        <h2>
-          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12H22.9M13.4 2.5L22.9 12L13.4 21.5"></path></svg>
-          <span class="title-text">Link in Bio</span>
-        </h2>
+        <h2>Link in Bio</h2>
       </a>
     </article>
 
@@ -71,10 +67,7 @@ const videoSource = (address: string) =>
                  {...videoSource('/videos/peppa-pig/peppa-pig-hero.mp4')}
                  aria-label="Peppa Pig invitation and party templates on a sky background"></video>
         </div>
-        <h2>
-          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12H22.9M13.4 2.5L22.9 12L13.4 21.5"></path></svg>
-          <span class="title-text">Canva x Peppa Pig</span>
-        </h2>
+        <h2>Canva x Peppa Pig</h2>
       </a>
     </article>
 
@@ -86,10 +79,7 @@ const videoSource = (address: string) =>
                  {...videoSource('/videos/pinterest-predicts/pinterest-predicts-hero.mp4')}
                  aria-label="Pinterest Predicts 2025 logo surrounded by Canva templates"></video>
         </div>
-        <h2>
-          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12H22.9M13.4 2.5L22.9 12L13.4 21.5"></path></svg>
-          <span class="title-text">Pinterest Predicts</span>
-        </h2>
+        <h2>Pinterest Predicts</h2>
       </a>
     </article>
   </div>
@@ -107,10 +97,7 @@ const videoSource = (address: string) =>
           <Image class="ratio-16-9" src={documentComponentsCover} sizes={half} priority={!waitForLanding}
                  alt="Canva interface elements labelled as components, around a Create component button" />
         </div>
-        <h2>
-          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12H22.9M13.4 2.5L22.9 12L13.4 21.5"></path></svg>
-          <span class="title-text">Document Components</span>
-        </h2>
+        <h2>Document Components</h2>
       </a>
     </article>
 
@@ -120,10 +107,7 @@ const videoSource = (address: string) =>
           <Image class="ratio-16-9" src={disneyHero} sizes={half} priority={!waitForLanding}
                  alt="Person browsing Disney templates in Canva on a laptop" />
         </div>
-        <h2>
-          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12H22.9M13.4 2.5L22.9 12L13.4 21.5"></path></svg>
-          <span class="title-text">Disney Brand Partnerships</span>
-        </h2>
+        <h2>Disney Brand Partnerships</h2>
       </a>
     </article>
 
@@ -135,10 +119,7 @@ const videoSource = (address: string) =>
                  {...videoSource('/videos/apple-music-podcasts/apple-music-cover.mp4')}
                  aria-label="Canva and Apple Music promotional video"></video>
         </div>
-        <h2>
-          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12H22.9M13.4 2.5L22.9 12L13.4 21.5"></path></svg>
-          <span class="title-text">Canva x Apple Music &amp; Apple Podcasts</span>
-        </h2>
+        <h2>Canva x Apple Music &amp; Apple Podcasts</h2>
       </a>
     </article>
   </div>
@@ -152,9 +133,6 @@ const videoSource = (address: string) =>
      edges, like "Clip content" in Figma. */
   .picture { overflow: hidden; }
 
-  /* No arrow, unless the rules below switch it on */
-  .arrow { display: none; }
-
   /* Only with a mouse or trackpad, on windows 768px or wider.
      So nothing sticks after a tap on phones and tablets. */
   @media (hover: hover) and (pointer: fine) and (width >= 768px) {
@@ -165,45 +143,16 @@ const videoSource = (address: string) =>
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    h2 { position: relative; } /* the arrow is placed inside this */
-
-    .title-text {
-      display: inline-block; /* transform doesn't work on plain inline text */
-      vertical-align: top;
-      max-width: calc(100% - 32px); /* leaves room to slide */
-      transition: transform 0.3s ease-out;
-    }
-
-    /* The same arrow as Next project: it waits 12px to the left, invisible */
-    .arrow {
-      display: block;
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 24px;
-      height: 24px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.5;
-      opacity: 0;
-      transform: translateX(-12px);
-      transition: transform 0.3s ease-out, opacity 0.3s ease-out;
-    }
-
-    /* ON HOVER, or when you reach the card with the Tab key.
-       32px = 24px arrow + 8px gap. */
-    a:is(:hover, :focus-visible) .picture > :global(*) { transform: scale(1.03); }
-    a:is(:hover, :focus-visible) .title-text { transform: translateX(32px); }
-    a:is(:hover, :focus-visible) .arrow { opacity: 1; transform: none; }
+    /* ON HOVER, or when you reach the card with the Tab key:
+       the picture zooms in slightly and the title is underlined. */
+    a:is(:hover, :focus-visible) .picture > :global(*) { transform: scale(1.05); }
+    a:is(:hover, :focus-visible) h2 { text-decoration: underline; }
   }
 
-  /* For visitors who ask their device for less motion: no zoom, and the
-     title and arrow change instantly instead of sliding. */
+  /* For visitors who ask their device for less motion: no zoom.
+     The title is still underlined. */
   @media (prefers-reduced-motion: reduce) {
-    .picture > :global(*),
-    .title-text,
-    .arrow { transition: none; }
-
+    .picture > :global(*) { transition: none; }
     a:is(:hover, :focus-visible) .picture > :global(*) { transform: none; }
   }
 </style>

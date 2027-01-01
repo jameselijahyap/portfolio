@@ -45,6 +45,12 @@ gallery:
         height: 1080
         description: "Carousel of album cover art"
 
+  # A second block of text
+  - text: "The Apple Podcasts collection includes show covers, episode art, channel logos across genres such as true crime, news, and comedy. We also made social media templates to amplify your brand online."
+    button:
+      label: View Apple Podcasts
+      link: https://www.canva.com/partners/apple-podcasts/
+
   # Row 5: Apple Podcasts video
   - row:
       - video: apple-podcasts-hero-web.mp4
@@ -52,12 +58,6 @@ gallery:
         width: 2036
         height: 1016
         description: "Canva and Apple Podcasts promotional video"
-
-  # A second block of text
-  - text: "The Apple Podcasts collection includes show covers, episode art, channel logos across genres such as true crime, news, and comedy. We also made social media templates to amplify your brand online."
-    button:
-      label: View Apple Podcasts
-      link: https://www.canva.com/partners/apple-podcasts/
 
   # Row 6: podcast templates webpage
   - row:

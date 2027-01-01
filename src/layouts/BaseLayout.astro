@@ -15,14 +15,29 @@ import '../styles/style.css';
 // PROPS: the settings a page can pass in, like component properties in Figma.
 // "?" means the setting is optional.
 interface Props {
-  title: string;                          // the text on the browser tab
+  title: string;                          // the text on the browser tab, and in share previews
+  description?: string;                   // the text in share previews (optional)
   currentTab?: 'Design' | 'Illustration'; // which tab to highlight, if any
   isCaseStudy?: boolean;                  // add this on case study pages
   htmlClass?: string;                     // a class for the <html> tag (the home page uses it)
 }
 
-// Read the settings. isCaseStudy is false unless the page says otherwise.
-const { title, currentTab, isCaseStudy = false, htmlClass } = Astro.props;
+// Read the settings. After an "=" is what to use if the page doesn't say.
+const {
+  title,
+  description = 'Chinese-Filipino designer / artist creating beautiful visual systems and stories with resonant narratives',
+  currentTab,
+  isCaseStudy = false,
+  htmlClass,
+} = Astro.props;
+
+// FULL WEB ADDRESSES for share previews. Other apps read these tags from
+// outside your site, so "/og-image.jpg" alone isn't enough: it needs the
+// https://... part too. Astro.site is the "site" line in astro.config.mjs.
+// The replace() tidies the address: /illustration.html becomes /illustration.
+const path = Astro.url.pathname.replace(/(index)?\.html$/, '');
+const pageUrl = new URL(path, Astro.site);
+const shareImage = new URL('/og-image.jpg', Astro.site);
 ---
 
 <!DOCTYPE html>
@@ -36,6 +51,26 @@ const { title, currentTab, isCaseStudy = false, htmlClass } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- The { } puts in the title that the page passed in -->
     <title>{title}</title>
+
+    <!-- FAVICON: the small icon on the browser tab. Files in public/ are
+         used from the top of the site, so public/favicon.svg is /favicon.svg -->
+    <!-- For browsers that can't use the SVG below -->
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+    <!-- Sharp at any size, and swaps its colours in dark mode -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <!-- The icon when someone adds the site to their iPhone home screen -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- OPEN GRAPH: the preview card when someone shares a link, in apps
+         such as LinkedIn, Slack and WhatsApp -->
+    <!-- The headline on the card -->
+    <meta property="og:title" content={title}>
+    <!-- The smaller text under the headline -->
+    <meta property="og:description" content={description}>
+    <!-- The picture: public/og-image.jpg, 1200 x 630 pixels -->
+    <meta property="og:image" content={shareImage}>
+    <!-- The page's official address -->
+    <meta property="og:url" content={pageUrl}>
 
     <!-- Loads Plantin MT Pro Light from your Adobe Fonts web project.
          Body text uses plain Arial, so it needs nothing loaded. -->

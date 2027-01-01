@@ -26,6 +26,10 @@ const { title, year, roles, designTeam, button, gallery } = project.data;
 // The summary: the text under the second --- in the content file
 const { Content: Summary } = await render(project);
 
+// For share previews: the first sentence of the summary.
+// split() cuts the text after each full stop, and [0] takes the first piece.
+const description = project.body?.trim().split(/(?<=\.)\s/)[0];
+
 // Is there a Vimeo video anywhere in the gallery?
 const hasVimeo = gallery.some((block) => 'row' in block && block.row.some((item) => 'vimeo' in item));
 
@@ -38,7 +42,7 @@ function photoSizes(count: number, swipe: boolean) {
 ---
 
 <!-- No currentTab, so every link in the header stays grey here -->
-<BaseLayout title={`${title} – James Yap`} isCaseStudy>
+<BaseLayout title={`${title} – James Yap`} description={description} isCaseStudy>
 
   <!-- MAIN: the case study -->
   <main class="case-study">

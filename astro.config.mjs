@@ -2,6 +2,10 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
+  // Your site's web address. BaseLayout.astro uses it to write the full links
+  // that share previews need. Change it here when you buy your own domain.
+  site: 'https://portfolio.jameshyap.workers.dev',
+
   build: {
     // Makes illustration.html rather than illustration/index.html.
     // This keeps web addresses the same: /illustration, with no slash on the end.

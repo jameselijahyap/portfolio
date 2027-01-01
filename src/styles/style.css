@@ -1032,9 +1032,13 @@ body > footer {
     background-color: #111; /* the same soft black as the footer */
   }
 
-  .landing-shown .info-columns,
-  .landing-shown .info-columns h2 {
+  .landing-shown .info-columns {
     color: var(--color-text-inverse);
+  }
+
+  /* About, Experience, Contact: the same grey as the labels in the footer */
+  .landing-shown .info-columns h2 {
+    color: #9e9e99;
   }
 }
 

@@ -1025,14 +1025,11 @@ body > footer {
   color: var(--color-text-inverse);
 }
 
-/* DESKTOP: the Info panel opened over the art. All its text is white, on a
-   dark shade (the same colours as the shade behind the header) so it stays
-   readable over the bright pictures. The shade fades out softly below. */
+/* DESKTOP: the Info panel opened over the art. White text on solid black,
+   so none of the picture shows through. */
 @media (min-width: 768px) {
   .landing-shown .site-header:has(button[aria-expanded="true"]) {
-    background-color: transparent;
-    background-image: linear-gradient(rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.48));
-    box-shadow: 0 32px 48px rgb(0 0 0 / 0.3);
+    background-color: #111; /* the same soft black as the footer */
   }
 
   .landing-shown .info-columns,

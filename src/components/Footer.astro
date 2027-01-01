@@ -76,7 +76,7 @@ const machineDate = now.toLocaleDateString("en-CA", manila); // 2027-01-01, for 
     row-gap: var(--space-4xl);
     background: var(--color-background-inverse);
     color: var(--color-text-inverse);
-    line-height: 18px;
+    line-height: normal; /* Arial's own line spacing, the same as the Info panel */
     text-align: left;
     text-transform: none;
   }
@@ -85,14 +85,14 @@ const machineDate = now.toLocaleDateString("en-CA", manila); // 2027-01-01, for 
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-xs);
   }
   .contact { grid-column: 1 / span 4; }
   .updated { grid-column: 5 / span 4; }
   .manila { grid-column: 10 / span 3; }
 
   p { margin: 0; }
-  .label { color: var(--color-text-inverse-muted); }
+  /* 4px under each grey label, the same as the Info panel */
+  .label { margin-bottom: var(--space-xs); color: var(--color-text-inverse-muted); }
   .clock { font-variant-numeric: tabular-nums; } /* digits keep one width, so nothing jiggles */
   a { color: inherit; text-decoration: none; }
 
@@ -159,7 +159,6 @@ const machineDate = now.toLocaleDateString("en-CA", manila); // 2027-01-01, for 
       padding: var(--space-2xl) 20px;
     }
     .back-to-top { order: -1; margin-bottom: var(--space-xl); }
-    .contact { gap: var(--space-sm); }
     /* Scales with the phone, so the name always fills the width */
     .copyright { margin-top: var(--space-xl); font-size: calc((100vw - 40px) * 0.154); }
   }
